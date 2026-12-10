@@ -9,7 +9,7 @@ const url = "https://anubhavsingh-portfolio.vercel.app";
 // Title ~52 chars and description ~148 chars — both inside Google's display limits.
 const title = "Anubhav Singh — Frontend Developer | React & Next.js";
 const description =
-  "Frontend developer — React, Next.js & TypeScript. Nearly 4 years at 3Embed building SEO-friendly storefronts: Qykly, Paris Panini, TrulyFree, Ideal.";
+  "Frontend developer — React, Next.js & TypeScript. 4+ years at 3Embed building SEO-friendly storefronts: Qykly, Paris Panini, TrulyFree, Ideal.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),

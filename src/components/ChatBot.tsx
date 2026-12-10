@@ -29,7 +29,7 @@ function answer(raw: string): string {
     const jobs = experience
       .map((e) => `• ${e.role} — ${e.company} (${e.period})`)
       .join("\n");
-    return `Here's the journey so far:\n${jobs}\n\nCurrently a ${site.role} at 3Embed Software Technologies in Surat, working with Next.js, React, TypeScript and Redux.`;
+    return `Here's the journey so far:\n${jobs}\n\nMost recently a ${site.role} at 3Embed Software Technologies in Surat (until 1 Dec 2026), working with Next.js, React, TypeScript and Redux. Now open to new frontend roles.`;
   }
 
   if (has("skill", "tech", "stack", "technology", "know", "react", "next")) {
@@ -64,7 +64,7 @@ function answer(raw: string): string {
 
   if (has("year", "long", "since")) {
     const y = stats.find((s) => s.label.toLowerCase().includes("year"));
-    return `${y ? `${y.value}${y.suffix} years of experience` : "nearly 4 years of experience"} — professionally since Oct 2022 at 3Embed, building for the web well before that.`;
+    return `${y ? `${y.value}${y.suffix} years of experience` : "4+ years of experience"} — professionally at 3Embed from Oct 2022 to Dec 2026, building for the web well before that.`;
   }
 
   if (has("who", "about", "yourself", "anubhav")) {

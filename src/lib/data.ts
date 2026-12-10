@@ -27,7 +27,7 @@ export const site = {
 
 export const about = {
   headline: ["What I", "do."],
-  body: "I'm a frontend developer at 3Embed Software Technologies. For 4+ years I've been building production commerce platforms — an e-commerce marketplace with shoppable social video, a social + live-selling marketplace and B2B gifting — with React, Next.js and TypeScript. I focus on performance and SEO, build reusable component systems, review my team's pull requests, and work AI-first with Claude Code, Cursor Agent and Grok bot — so features ship faster without dropping code quality.",
+  body: "I'm a frontend developer who spent 4+ years at 3Embed Software Technologies (Oct 2022 – Dec 2026) building production commerce platforms — an e-commerce marketplace with shoppable social video, a social + live-selling marketplace and B2B gifting — with React, Next.js and TypeScript. I focus on performance and SEO, build reusable component systems, review pull requests, and work AI-first with Claude Code, Cursor Agent and Grok bot — so features ship faster without dropping code quality.",
   intro: [
     "I'm a frontend developer with 4+ years building production commerce platforms with React, Next.js and TypeScript — an e-commerce marketplace with shoppable social video, a social + live-selling marketplace and B2B gifting.",
     "I care about fast pages, clean reusable components and code my team can review easily. I work AI-first with Claude Code, Cursor Agent and Grok bot, so features ship faster without dropping quality.",
