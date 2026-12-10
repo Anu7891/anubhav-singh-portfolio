@@ -69,7 +69,7 @@ const personSchema = {
     addressRegion: "Gujarat",
     addressCountry: "IN",
   },
-  worksFor: { "@type": "Organization", name: "3Embed Software Technologies" },
+  worksFor: { "@type": "Organization", name: "3Embed Software Technologies Pvt. Ltd." },
   sameAs: [site.github, site.linkedin],
   knowsAbout: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "SEO", "E-commerce", "B2B commerce"],
 };

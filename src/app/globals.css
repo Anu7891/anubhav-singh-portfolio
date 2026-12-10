@@ -448,3 +448,21 @@ button:disabled { cursor: not-allowed; }
 /* Speed: the browser skips styling/layout/paint for sections that are off-screen
    until they're about to scroll into view. */
 .lazy-section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* Experience timeline: line draws down, bullet points rise in one by one */
+.exp-timeline.reveal { opacity: 1; transform: none; }
+.exp-line {
+  background: linear-gradient(to bottom, var(--accent), var(--accent-2) 60%, var(--line));
+  transform: scaleY(0); transform-origin: top;
+  transition: transform 1.4s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+}
+.exp-timeline.is-visible .exp-line { transform: scaleY(1); }
+.exp-point { opacity: 0; transform: translateY(10px); }
+.exp-card.is-visible .exp-point {
+  animation: rise 0.55s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+  animation-delay: calc(200ms + var(--i, 0) * 70ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .exp-line { transform: none; transition: none; }
+  .exp-point, .exp-card.is-visible .exp-point { opacity: 1; transform: none; animation: none; }
+}

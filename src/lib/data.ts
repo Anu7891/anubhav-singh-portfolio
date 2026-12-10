@@ -35,7 +35,7 @@ export const about = {
   facts: [
     { label: "Experience", value: "4+ years" },
     { label: "Storefronts shipped", value: "6 production" },
-    { label: "Last role", value: "3Embed Software" },
+    { label: "Last role", value: "3Embed Software Technologies Pvt. Ltd." },
     { label: "Based in", value: "Surat, India" },
   ],
   cards: [
@@ -59,22 +59,27 @@ export const achievements = [
 
 export const experience = [
   {
-    company: "3Embed Software Technologies",
+    company: "3Embed Software Technologies Pvt. Ltd.",
+    short: "3E",
+    kind: "Full-time",
     role: "Frontend Web Developer",
     period: "Oct 2022 — Dec 2026",
     location: "Surat · On-site",
+    // **text** is shown in bold so the key skills and numbers stand out when skimming.
     points: [
-      "Built and maintained the frontend for 6 production commerce storefronts — a live e-commerce marketplace, social + live selling and B2B gifting — each its own Next.js platform, as part of a small frontend team.",
-      "On TrulyFree (live e-commerce marketplace): built page-builder home-page sections and SEO-ready listing pages with Algolia search, owned the Social feed module, and delivered affiliate-portal features.",
-      "Improved performance and SEO via static generation and ISR, code-splitting, structured data and dynamic sitemaps.",
-      "Built reusable component libraries, Redux Toolkit / Redux-Saga state and type-safe forms shared across storefronts, keeping the UI consistent and reducing duplicate work.",
-      "Integrated payment gateways (Stripe, Razorpay, Spreedly), Algolia/Typesense search, MQTT real-time updates, LiveKit live shopping and Puck-based CMS builders.",
-      "Reviewed and merged pull requests, and shipped with Claude Code, Cursor Agent, Grok bot and a Slack-based AI coding agent that raises PRs.",
+      "Cut landing-page load time by **~80% (5s → 1s)**, measured with **Lighthouse and Core Web Vitals**, using **Next.js SSR, SSG, ISR**, code splitting, lazy loading and HTTP caching.",
+      "Delivered **6 production commerce storefronts** (e-commerce, social + live commerce, B2B gifting) — PLP, PDP, cart and checkout — as **responsive, mobile-first, cross-browser UIs** in **React, Next.js and TypeScript**.",
+      "Cut page-launch time **from days to hours** by architecting a **reusable component library and page-builder** that lets marketing launch live pages without a code release.",
+      "Owned key workflows **end to end** — TrulyFree's social feed, shoppable videos, SEO-ready listing pages and affiliate portal, and Qykly's product-customization and hamper-building flows.",
+      "Integrated **REST/GraphQL** APIs, **Stripe, Razorpay, Spreedly**, **Algolia and Typesense** search, and **LiveKit, MQTT and WebSockets** for secure payments, fast search and real-time shopping.",
+      "Kept quality high with **Jest and React Testing Library** unit tests, **code reviews** and **Sentry** monitoring; worked **AI-first** (Claude Code, Cursor) with every AI change reviewed, and **mentored a junior developer**.",
     ],
-    tech: ["Next.js", "React", "TypeScript", "Redux Toolkit", "Redux-Saga", "Algolia", "LiveKit", "Stripe", "Jest"],
+    tech: ["React.js", "Next.js", "TypeScript", "Core Web Vitals", "SSR / SSG / ISR", "Redux Toolkit", "REST / GraphQL", "Jest + RTL", "Tailwind CSS", "Stripe", "Algolia", "LiveKit"],
   },
   {
     company: "MGITER, Navsari",
+    short: "MG",
+    kind: "Education",
     role: "B.E., Mechanical Engineering",
     period: "2016 — 2020",
     location: "Navsari, Gujarat",
@@ -99,15 +104,31 @@ export const skillHighlights = {
   pills: ["i18n / localization", "Static generation", "Design systems", "Core Web Vitals"],
 };
 
+/* The skills hiring managers scan for first — each with one line of proof. */
+export const topSkills = [
+  { icon: "code", title: "React & Next.js", proof: "4+ years · App & Pages Router · 6 production storefronts" },
+  { icon: "rocket", title: "Web performance", proof: "~80% faster landing pages (5s → 1s) · Core Web Vitals, Lighthouse" },
+  { icon: "data", title: "TypeScript", proof: "Type-safe components, forms (Zod) and API layers across platforms" },
+  { icon: "paint", title: "UI architecture", proof: "Reusable component library + page-builder — page launches in hours, not days" },
+  { icon: "server", title: "SEO & rendering", proof: "SSR, SSG, ISR, structured data and sitemaps for ranking product pages" },
+  { icon: "shield", title: "Quality & testing", proof: "Jest, React Testing Library, code reviews, Sentry · mentored a junior dev" },
+];
+
+/* Shown highlighted inside the skill groups below. */
+export const keySkills = new Set([
+  "React.js", "Next.js (App + Pages Router)", "TypeScript", "JavaScript ES6+", "Redux Toolkit", "Tailwind CSS",
+  "Core Web Vitals", "SSR / SSG / ISR", "REST APIs", "GraphQL", "Jest", "React Testing Library", "Stripe", "Algolia",
+]);
+
 export const skillCategories = [
-  { title: "Frontend & frameworks", icon: "code", pills: ["React", "Next.js (Pages + App Router)", "Server Components", "TypeScript", "JavaScript ES6+", "HTML5", "CSS3"] },
-  { title: "State & data", icon: "data", pills: ["Redux Toolkit", "Redux-Saga", "RxJS", "TanStack Query", "Zustand", "Context API", "Zod"] },
-  { title: "Styling & UI", icon: "paint", pills: ["Tailwind CSS", "shadcn/ui", "Radix UI", "Material-UI", "styled-components", "SCSS/Sass", "Framer Motion", "Swiper"] },
-  { title: "Commerce & search", icon: "cart", pills: ["Stripe", "Razorpay", "Spreedly", "Apple / Google Pay", "Algolia", "Typesense", "Puck CMS", "Builder.io", "i18next"] },
-  { title: "Real-time & media", icon: "wifi", pills: ["LiveKit", "MQTT", "WebSockets", "HLS video"] },
-  { title: "APIs & auth", icon: "server", pills: ["REST APIs", "Axios interceptors", "JWT / token auth", "Guest sessions", "Firebase"] },
-  { title: "Testing & DevOps", icon: "shield", pills: ["Jest", "React Testing Library", "Git", "Code review", "ESLint", "Prettier", "Husky", "Docker", "Bitbucket Pipelines"] },
-  { title: "AI-assisted", icon: "rocket", pills: ["Claude Code", "Cursor Agent", "Grok bot", "Slack AI agent", "GitHub Copilot", "Prompt engineering"] },
+  { title: "Frontend & frameworks", icon: "code", pills: ["React.js", "Next.js (App + Pages Router)", "TypeScript", "JavaScript ES6+", "Server Components", "HTML5", "CSS3"] },
+  { title: "Performance & SEO", icon: "rocket", pills: ["Core Web Vitals", "Lighthouse", "SSR / SSG / ISR", "Code splitting", "Lazy loading", "Caching", "Structured data"] },
+  { title: "State & data", icon: "data", pills: ["Redux Toolkit", "Redux-Saga", "Zustand", "Context API", "TanStack Query", "RxJS", "Zod"] },
+  { title: "UI & styling", icon: "paint", pills: ["Tailwind CSS", "Material UI", "Ant Design", "shadcn/ui", "SCSS", "Responsive / mobile-first", "Accessibility (ARIA)", "Framer Motion"] },
+  { title: "APIs & real-time", icon: "server", pills: ["REST APIs", "GraphQL", "WebSockets", "MQTT", "LiveKit", "HLS video", "JWT auth"] },
+  { title: "Commerce & search", icon: "cart", pills: ["Stripe", "Razorpay", "Spreedly", "Algolia", "Typesense", "Puck CMS", "i18next"] },
+  { title: "Testing & delivery", icon: "shield", pills: ["Jest", "React Testing Library", "Sentry", "Git", "CI/CD", "Webpack", "Code review", "Agile / Scrum"] },
+  { title: "AI-assisted", icon: "spark", pills: ["Claude Code", "Cursor", "GitHub Copilot", "Grok", "Prompt engineering"] },
 ];
 
 export type ProjectShot = { label: string; src?: string };

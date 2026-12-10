@@ -17,7 +17,7 @@ ROLE: ${site.role}, based in ${site.location}. ${site.availability}.
 SUMMARY: ${site.tagline}
 
 EXPERIENCE:
-${experience.map((e) => `- ${e.role} at ${e.company} (${e.period}) — ${e.points.join(" ")}`).join("\n")}
+${experience.map((e) => `- ${e.role} at ${e.company} (${e.period}) — ${e.points.join(" ").replace(/\*\*/g, "")}`).join("\n")}
 
 SKILLS:
 ${skillCategories.map((c) => `- ${c.title}: ${c.pills.join(", ")}`).join("\n")}

@@ -29,7 +29,7 @@ function answer(raw: string): string {
     const jobs = experience
       .map((e) => `• ${e.role} — ${e.company} (${e.period})`)
       .join("\n");
-    return `Here's the journey so far:\n${jobs}\n\nMost recently a ${site.role} at 3Embed Software Technologies in Surat (until 1 Dec 2026), working with Next.js, React, TypeScript and Redux. Now open to new frontend roles.`;
+    return `Here's the journey so far:\n${jobs}\n\nMost recently a ${site.role} at 3Embed Software Technologies Pvt. Ltd. in Surat (until 1 Dec 2026), working with Next.js, React, TypeScript and Redux. Now open to new frontend roles.`;
   }
 
   if (has("skill", "tech", "stack", "technology", "know", "react", "next")) {

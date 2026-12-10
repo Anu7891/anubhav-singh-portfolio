@@ -4,7 +4,7 @@ import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 import { IconBadge } from "../ui/IconBadge";
 import { TechMarquee } from "../ui/TechMarquee";
-import { skillCategories } from "@/lib/data";
+import { skillCategories, topSkills, keySkills } from "@/lib/data";
 
 const icons: Record<string, ReactNode> = {
   code: (
@@ -43,6 +43,11 @@ const icons: Record<string, ReactNode> = {
       <path d="M20 7 12 3 4 7v10l8 4 8-4z" strokeLinejoin="round" /><path d="m9 12 2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
+  spark: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} width={16} height={16} aria-hidden="true">
+      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" strokeLinejoin="round" /><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" strokeLinejoin="round" />
+    </svg>
+  ),
   rocket: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} width={16} height={16} aria-hidden="true">
       <path d="M12 2a7 7 0 00-7 7c0 3 2 5 2 7h10c0-2 2-4 2-7a7 7 0 00-7-7z" /><path d="M9 22h6" strokeLinecap="round" /><circle cx="12" cy="9" r="1.6" />
@@ -55,11 +60,31 @@ export function Skills() {
     <Section id="skills">
       <SectionHeader
         label="Skills"
-        title="Tools I work with."
-        subtitle="Technologies I've used across commerce projects at 3Embed."
+        title="Skills that ship."
+        subtitle="What I bring to a frontend team — each backed by production work at 3Embed."
       />
 
-      <Reveal className="mt-12">
+      {/* Top skills: the first things a hiring manager looks for, each with proof. */}
+      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {topSkills.map((t, i) => (
+          <li key={t.title}>
+            <Reveal delay={i * 70} className="h-full">
+              <div className="group relative h-full overflow-hidden rounded-3xl border border-indigo/25 bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-indigo/50 hover:shadow-xl hover:shadow-indigo/5">
+                <div aria-hidden="true" className="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full bg-indigo/10 blur-2xl transition-opacity duration-500 group-hover:opacity-100 opacity-60" />
+                <div className="relative flex items-center gap-3">
+                  <IconBadge className="size-10 rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                    {icons[t.icon]}
+                  </IconBadge>
+                  <h3 className="text-lg font-bold text-ink">{t.title}</h3>
+                </div>
+                <p className="relative mt-3 text-[14px] leading-relaxed text-muted">{t.proof}</p>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+
+      <Reveal className="mt-10">
         <TechMarquee />
       </Reveal>
 
@@ -75,7 +100,14 @@ export function Skills() {
               </h3>
               <ul className="flex flex-wrap gap-2">
                 {c.pills.map((p) => (
-                  <li key={p} className="rounded-lg border border-line bg-panel-strong px-3 py-1.5 text-[13px] text-muted">
+                  <li
+                    key={p}
+                    className={
+                      keySkills.has(p)
+                        ? "rounded-lg border border-indigo/40 bg-indigo/10 px-3 py-1.5 text-[13px] font-semibold text-indigo"
+                        : "rounded-lg border border-line bg-panel-strong px-3 py-1.5 text-[13px] text-muted"
+                    }
+                  >
                     {p}
                   </li>
                 ))}
