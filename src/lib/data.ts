@@ -77,6 +77,20 @@ export const experience = [
     tech: ["React.js", "Next.js", "TypeScript", "Core Web Vitals", "SSR / SSG / ISR", "Redux Toolkit", "REST / GraphQL", "Jest + RTL", "Tailwind CSS", "Stripe", "Algolia", "LiveKit"],
   },
   {
+    company: "Self-learning · Family business",
+    short: "SL",
+    kind: "Career break",
+    role: "Learning frontend development",
+    period: "Sep 2020 — Sep 2022",
+    location: "India · Self-paced",
+    points: [
+      "Used the COVID-19 period to switch from **mechanical engineering to web development**, teaching myself **JavaScript (ES6+), HTML5, CSS3 and React** from documentation, online courses and hands-on practice.",
+      "Supported the **family business** through the pandemic alongside full-time study.",
+      "Turned self-study into a career: joined **3Embed as a Frontend Developer in Oct 2022** and completed the **upGrad Full Stack Web Development certification** (Nov 2022).",
+    ],
+    tech: ["JavaScript", "React", "HTML5", "CSS3", "Git"],
+  },
+  {
     company: "MGITER, Navsari",
     short: "MG",
     kind: "Education",
@@ -84,7 +98,8 @@ export const experience = [
     period: "2016 — 2020",
     location: "Navsari, Gujarat",
     points: [
-      "Mahatma Gandhi Institute of Technical Education and Research Center — CGPA 8.69 / 10.",
+      "Mahatma Gandhi Institute of Technical Education and Research Center — CGPA **8.69 / 10**.",
+      "Certification: **Full Stack Web Development — upGrad** (Nov 2022).",
     ],
     tech: ["Fundamentals", "JavaScript", "Problem solving"],
   },

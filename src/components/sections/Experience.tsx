@@ -38,12 +38,12 @@ export function Experience() {
       <SectionHeader index="02" label="Experience" title="Work experience." />
       <Reveal className="exp-timeline relative mx-auto mt-12 max-w-5xl">
         {/* timeline line — draws downwards when the section scrolls into view */}
-        <div className="exp-line absolute top-2 bottom-2 left-[11px] w-px md:left-[15px]" aria-hidden="true" />
+        <div className="exp-line absolute top-2 bottom-2 left-[15px] hidden w-px md:block" aria-hidden="true" />
         <ol className="space-y-8 md:space-y-10">
           {experience.map((job, idx) => (
-            <li key={job.company} className="relative pl-10 md:pl-14">
+            <li key={job.company} className="relative md:pl-14">
               <span
-                className="absolute top-7 left-[11px] z-10 flex size-[22px] -translate-x-1/2 items-center justify-center rounded-full border-2 border-indigo bg-bg md:left-[15px]"
+                className="absolute top-7 left-[15px] z-10 hidden size-[22px] -translate-x-1/2 items-center justify-center rounded-full border-2 border-indigo bg-bg md:flex"
                 aria-hidden="true"
               >
                 {idx === 0 && <span className="absolute inset-0 animate-ping rounded-full bg-indigo/30" />}

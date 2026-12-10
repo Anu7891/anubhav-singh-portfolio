@@ -76,7 +76,7 @@ function BookCall({ onRequest }: { onRequest: () => void }) {
             </button>
             )}
             <p className="text-center text-xs text-muted">
-              {external ? "You'll get an invite right away." : "Choose a slot — I'll confirm with a Meet invite."}
+              {external ? "You'll get an invite right away." : "I'll confirm with a Meet invite."}
             </p>
           </div>
         </div>

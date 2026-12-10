@@ -77,8 +77,8 @@ export function Nav() {
         aria-label="Primary"
         className="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border border-line bg-bg/85 px-3 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] backdrop-blur-xl"
       >
-        <a href="#main" className="flex items-center gap-2.5 pl-1">
-          <span className="flex size-9 items-center justify-center rounded-full bg-ink text-xs font-bold text-bg">
+        <a href="#main" className="flex min-h-11 items-center gap-2.5 pl-1">
+          <span className="flex size-9 items-center justify-center rounded-full bg-ink text-xs font-bold text-bg" aria-hidden="true">
             {site.initials}
           </span>
           <span className="truncate text-[15px] font-semibold text-ink">{site.name}</span>
