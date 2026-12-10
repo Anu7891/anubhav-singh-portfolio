@@ -148,7 +148,7 @@ export function ThemeCustomizer() {
             role="status"
             className="absolute bottom-1.5 left-16 hidden w-max max-w-[220px] animate-fade-in sm:block rounded-2xl border border-line bg-bg px-3.5 py-2.5 shadow-xl"
           >
-            <p className="text-[13px] font-medium text-ink">🎨 Make it yours</p>
+            <p className="text-[13px] font-medium text-ink">Make it yours</p>
             <p className="mt-0.5 text-xs text-muted">Pick an accent — the whole site recolours live.</p>
             <button
               onClick={dismissHint}

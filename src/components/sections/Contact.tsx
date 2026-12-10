@@ -7,7 +7,7 @@ import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 import { IconBadge } from "../ui/IconBadge";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "../ui/BrandIcons";
-import { site } from "@/lib/data";
+import { site, testimonials } from "@/lib/data";
 import { sendMessage } from "@/lib/sendMessage";
 
 const channels = [
@@ -35,7 +35,6 @@ function BookCall({ onRequest }: { onRequest: () => void }) {
   return (
     <Reveal>
       <div className="relative overflow-hidden rounded-3xl border border-indigo/30 bg-panel p-6 sm:p-8">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-10 size-56 rounded-full bg-indigo/15 blur-3xl" />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
           <div className="flex min-w-0 items-start gap-4">
             <span className="hidden shrink-0 sm:block">
@@ -117,8 +116,9 @@ export function Contact() {
   return (
     <Section id="contact">
       <SectionHeader
+        index={testimonials.length ? "07" : "06"}
         label="Contact"
-        title="Let's work together."
+        title="Hiring a frontend developer?"
         subtitle="I'm open to frontend roles and freelance work. Book a quick call or drop a message — I usually reply within a day."
       />
       <div className="mt-12">
@@ -218,7 +218,7 @@ export function Contact() {
               </button>
               <p aria-live="polite" className="mt-3 min-h-[1.25rem] text-sm">
                 {status === "sent" ? (
-                  <span className="text-emerald-500">Thanks! Your message was sent — I&apos;ll reply within a day. ✅</span>
+                  <span className="text-emerald-500">Thanks! Your message was sent — I&apos;ll reply within a day.</span>
                 ) : status === "error" ? (
                   <span className="text-rose-500">
                     Couldn&apos;t send. Please email me directly at {site.email}.

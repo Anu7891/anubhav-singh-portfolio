@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SectionHeader } from "../ui/SectionHeader";
 import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 import { IconBadge } from "../ui/IconBadge";
@@ -34,13 +35,7 @@ export function About() {
     <Section id="about">
       <div className="grid items-start gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <Reveal>
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-4 py-1.5 text-xs font-semibold tracking-[0.22em] text-muted uppercase">
-            <span className="size-1.5 rounded-full bg-indigo" aria-hidden="true" />
-            About
-          </p>
-          <h2 className="mt-4 text-4xl font-bold tracking-tight text-title md:text-6xl">
-            {about.headline[0]} <span className="gradient-text">{about.headline[1]}</span>
-          </h2>
+          <SectionHeader index="01" label="About" title={`${about.headline[0]} ${about.headline[1]}`} />
           <div className="mt-6 space-y-4 text-base leading-relaxed text-muted md:text-lg">
             {about.intro.map((para) => (
               <p key={para.slice(0, 24)}>{para}</p>
@@ -60,10 +55,6 @@ export function About() {
           {about.cards.map((card, i) => (
             <Reveal key={card.title} delay={i * 80} className="h-full">
               <div className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-panel p-6 transition duration-300 hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg hover:shadow-indigo/10">
-                <span
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100"
-                  aria-hidden="true"
-                />
                 <IconBadge className="size-11 rounded-xl shadow-sm transition-transform group-hover:scale-110">
                   {icons[card.icon]}
                 </IconBadge>

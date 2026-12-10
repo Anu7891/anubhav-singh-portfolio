@@ -7,7 +7,7 @@ export function Testimonials() {
   if (testimonials.length === 0) return null;
   return (
     <Section id="testimonials">
-      <SectionHeader label="Kind words" title="What colleagues say." />
+      <SectionHeader index="06" label="Kind words" title="What colleagues say." />
       <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <li key={t.name}>
@@ -15,7 +15,7 @@ export function Testimonials() {
                 <figure className="flex h-full flex-col justify-between gap-8 rounded-3xl border border-line bg-panel p-8">
                   <blockquote className="leading-relaxed text-ink">“{t.quote}”</blockquote>
                   <figcaption className="flex items-center gap-3">
-                    <span className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-indigo to-cyan text-xs font-bold text-white">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-ink text-xs font-bold text-bg">
                       {t.name.split(" ").map((n) => n[0]).join("")}
                     </span>
                     <span>

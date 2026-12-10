@@ -155,7 +155,7 @@ export function ChatBot() {
         onClick={() => toggleChat()}
         aria-label={open ? "Close chat" : "Chat with Anubhav's assistant"}
         aria-expanded={open}
-        className="fixed bottom-7 right-7 z-40 flex size-13 items-center justify-center rounded-full bg-gradient-to-br from-indigo to-cyan text-white shadow-lg shadow-indigo/30 transition-transform hover:scale-105"
+        className="fixed bottom-7 right-7 z-40 flex size-13 items-center justify-center rounded-full bg-ink text-bg shadow-lg shadow-indigo/30 transition-transform hover:scale-105"
       >
         {open ? (
           <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -177,7 +177,7 @@ export function ChatBot() {
           className="fixed bottom-24 right-7 z-40 flex h-[480px] w-[min(360px,calc(100vw-3.5rem))] flex-col overflow-hidden rounded-3xl border border-line bg-bg shadow-2xl"
         >
           <header className="flex items-center gap-3 border-b border-line bg-panel px-5 py-4">
-            <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo to-cyan text-xs font-bold text-white">
+            <span className="flex size-9 items-center justify-center rounded-full bg-ink text-xs font-bold text-bg">
               {site.initials}
             </span>
             <div>
@@ -194,7 +194,7 @@ export function ChatBot() {
                 key={i}
                 className={`max-w-[85%] whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                   m.from === "user"
-                    ? "ml-auto rounded-br-md bg-gradient-to-br from-indigo to-cyan text-white"
+                    ? "ml-auto rounded-br-md bg-ink text-bg"
                     : "rounded-bl-md border border-line bg-panel text-ink"
                 }`}
               >

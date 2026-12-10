@@ -11,27 +11,27 @@
      --title      : main heading color          (default = ink)
      Example accent button:  --btn: var(--accent);  --btn-text: #fff;
      ============================================================ */
-  --accent: #6366f1;
-  --accent-2: #22d3ee;
+  --accent: #2563eb;
+  --accent-2: #2563eb;
   --btn: var(--ink);
   --btn-text: var(--bg);
   --title: var(--ink);
 
-  --bg: #060609;
+  --bg: #0a0a0b;
   --ink: #f4f4f5;
-  --muted: #9d9da8;
+  --muted: #a1a1aa;
   --line: rgba(255, 255, 255, 0.08);
   --panel: rgba(255, 255, 255, 0.03);
   --panel-strong: rgba(255, 255, 255, 0.06);
 }
 
 [data-theme="light"] {
-  --bg: #fafaf9;
-  --ink: #0d0d0f;
-  --muted: #45454d;
-  --line: rgba(0, 0, 0, 0.12);
-  --panel: rgba(0, 0, 0, 0.03);
-  --panel-strong: rgba(0, 0, 0, 0.05);
+  --bg: #fafafa;
+  --ink: #09090b;
+  --muted: #52525b;
+  --line: #e4e4e7;
+  --panel: #ffffff;
+  --panel-strong: #f4f4f5;
 }
 
 @theme inline {
@@ -44,8 +44,13 @@
   --color-indigo: var(--accent);
   --color-cyan: var(--accent-2);
   --color-title: var(--title);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Swiss: tighter corners everywhere */
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.75rem;
 }
 
 /* Primary / outline buttons — colors driven by the BRAND THEME block */
@@ -473,3 +478,9 @@ button:disabled { cursor: not-allowed; }
 [data-theme="light"] { --accent-ink: color-mix(in oklab, var(--accent) 70%, black); }
 .text-indigo, .gradient-text-safe { color: var(--accent-ink); }
 [data-theme="light"] .text-emerald-500 { color: #047857; }
+
+/* ---- Swiss minimal overrides ---- */
+.glow-field { display: none; }
+.gradient-text { background: none; color: inherit; -webkit-text-fill-color: currentColor; }
+.btn-primary, .btn-outline { border-radius: 0.5rem !important; }
+.proj-visual { background: var(--panel-strong) !important; }

@@ -78,7 +78,7 @@ export function ResumeButton() {
       <button
         type="button"
         onClick={handleClick}
-        className="flex h-13 items-center gap-2 rounded-full border border-line bg-panel px-7 text-[15px] font-medium text-ink transition-colors hover:border-indigo/50"
+        className="flex h-12 items-center gap-2 rounded-lg border border-line bg-panel px-6 text-[15px] font-medium text-ink transition-colors hover:border-ink"
       >
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M8 2v8m0 0 3.5-3.5M8 10 4.5 6.5M3 13h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

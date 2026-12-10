@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SectionHeader } from "../ui/SectionHeader";
 import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 import { IconBadge } from "../ui/IconBadge";
@@ -56,8 +57,9 @@ function CheckIcon() {
 export function Stats() {
   return (
     <Section id="achievements" ariaLabel="Achievements & impact">
+      <SectionHeader index="05" label="Impact" title="Results, in numbers." />
       {/* Counters */}
-      <div className="grid grid-cols-2 gap-10 rounded-3xl border border-line bg-panel px-8 py-8 text-center lg:grid-cols-4">
+      <div className="mt-12 grid grid-cols-2 gap-10 rounded-3xl border border-line bg-panel px-8 py-8 lg:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label}>
             <Counter value={stat.value} suffix={stat.suffix} />
@@ -71,10 +73,8 @@ export function Stats() {
       {/* Key achievements */}
       <Reveal>
         <div className="mt-4 rounded-3xl border border-line bg-panel p-7 md:p-10">
-          <h2 className="text-center text-2xl font-bold tracking-tight text-title md:text-3xl">
-            Key achievements
-          </h2>
-          <ul className="mx-auto mt-8 grid max-w-4xl gap-x-10 gap-y-5 sm:grid-cols-2">
+          <h3 className="text-xl font-semibold tracking-tight text-title md:text-2xl">Key achievements</h3>
+          <ul className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2">
             {achievements.map((a) => (
               <li key={a} className="flex gap-3 leading-relaxed text-ink/90">
                 <IconBadge className="mt-0.5 size-6 shrink-0 rounded-full">

@@ -376,6 +376,7 @@ export function Projects() {
   return (
     <Section id="projects">
       <SectionHeader
+        index="03"
         label="Selected work"
         title="Projects I've worked on."
         subtitle="Production commerce platforms I've built at 3Embed — a live US marketplace, B2B gifting and social + live commerce. Open any project for the full case study."

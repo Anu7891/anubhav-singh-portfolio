@@ -59,8 +59,9 @@ export function Skills() {
   return (
     <Section id="skills">
       <SectionHeader
+        index="04"
         label="Skills"
-        title="Skills that ship."
+        title="Core skills."
         subtitle="What I bring to a frontend team — each backed by production work at 3Embed."
       />
 
@@ -70,7 +71,6 @@ export function Skills() {
           <li key={t.title}>
             <Reveal delay={i * 70} className="h-full">
               <div className="group relative h-full overflow-hidden rounded-3xl border border-indigo/25 bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-indigo/50 hover:shadow-xl hover:shadow-indigo/5">
-                <div aria-hidden="true" className="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full bg-indigo/10 blur-2xl transition-opacity duration-500 group-hover:opacity-100 opacity-60" />
                 <div className="relative flex items-center gap-3">
                   <IconBadge className="size-10 rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
                     {icons[t.icon]}

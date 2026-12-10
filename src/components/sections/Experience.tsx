@@ -35,7 +35,7 @@ function Highlight({ text }: { text: string }) {
 export function Experience() {
   return (
     <Section id="experience">
-      <SectionHeader label="Experience" title="Work experience." />
+      <SectionHeader index="02" label="Experience" title="Work experience." />
       <Reveal className="exp-timeline relative mx-auto mt-12 max-w-5xl">
         {/* timeline line — draws downwards when the section scrolls into view */}
         <div className="exp-line absolute top-2 bottom-2 left-[11px] w-px md:left-[15px]" aria-hidden="true" />
@@ -52,11 +52,10 @@ export function Experience() {
 
               <Reveal delay={idx * 120} className="exp-card">
                 <article className="group relative overflow-hidden rounded-3xl border border-line bg-panel p-5 transition-all duration-300 hover:-translate-y-1 hover:border-indigo/40 hover:shadow-xl hover:shadow-indigo/5 sm:p-7">
-                  <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-indigo/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
 
                   <header className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex min-w-0 items-center gap-4">
-                      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-indigo to-cyan text-sm font-bold text-white shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3 sm:size-14 sm:text-base">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ink text-sm font-bold text-bg shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3 sm:size-14 sm:text-base">
                         {job.short}
                       </span>
                       <div className="min-w-0">
@@ -88,7 +87,7 @@ export function Experience() {
                         className="exp-point flex gap-3 text-[15px] leading-relaxed text-muted"
                         style={{ "--i": i } as CSSProperties}
                       >
-                        <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-gradient-to-br from-indigo to-cyan" aria-hidden="true" />
+                        <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-ink" aria-hidden="true" />
                         <Highlight text={point} />
                       </li>
                     ))}
