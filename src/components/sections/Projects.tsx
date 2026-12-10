@@ -7,7 +7,7 @@ import { SectionHeader } from "../ui/SectionHeader";
 import { Section } from "../ui/Section";
 import { Button } from "../ui/Button";
 import { Tag } from "../ui/Tag";
-import { projects, type Project } from "@/lib/data";
+import { projects, shotAlt, type Project } from "@/lib/data";
 
 const tintA: Record<Project["tint"], string> = {
   indigo: "rgba(99,102,241,.2)",
@@ -58,13 +58,14 @@ function Visual({ p, onOpen }: { p: Project; onOpen: (src: string, label: string
           <button
             type="button"
             className="shot-btn"
-            onClick={() => onOpen(p.image!, "Homepage")}
+            onClick={() => onOpen(p.image!, shotAlt(p.name, "homepage"))}
             aria-label={`Enlarge ${p.name} homepage screenshot`}
           >
             <Image
               className="shot-img"
               src={p.image}
-              alt={`${p.name} — homepage screenshot`}
+              alt={shotAlt(p.name, "homepage")}
+              title={shotAlt(p.name, "homepage")}
               width={1280}
               height={752}
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -181,11 +182,11 @@ function Slider({ slides, alt, onOpen }: { slides: Slide[]; alt: string; onOpen:
             key={s.src}
             type="button"
             className="macwin-slide-btn"
-            onClick={() => onOpen(s.src, s.label)}
-            aria-label={`Enlarge ${s.label}`}
+            onClick={() => onOpen(s.src, shotAlt(alt, s.label))}
+            aria-label={`Enlarge: ${shotAlt(alt, s.label)}`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="macwin-slide" src={s.src} alt={`${alt} — ${s.label}`} loading="lazy" />
+            <img className="macwin-slide" src={s.src} alt={shotAlt(alt, s.label)} title={shotAlt(alt, s.label)} loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
@@ -410,7 +411,7 @@ export function Projects() {
           </button>
           <figure className="lightbox-figure" onClick={(e) => e.stopPropagation()}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={zoom.src} alt={zoom.label} className="lightbox-img" />
+            <img src={zoom.src} alt={zoom.label} title={zoom.label} className="lightbox-img" />
             <figcaption className="lightbox-cap">{zoom.label}</figcaption>
           </figure>
         </div>,

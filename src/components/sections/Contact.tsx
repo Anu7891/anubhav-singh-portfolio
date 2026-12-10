@@ -1,12 +1,14 @@
 "use client";
 
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useCallback, useState } from "react";
+import { CallScheduler } from "../CallScheduler";
 import { SectionHeader } from "../ui/SectionHeader";
 import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 import { IconBadge } from "../ui/IconBadge";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "../ui/BrandIcons";
 import { site } from "@/lib/data";
+import { sendMessage } from "@/lib/sendMessage";
 
 const channels = [
   { label: "Email", value: site.email, href: `mailto:${site.email}`, icon: "mail" },
@@ -27,12 +29,6 @@ const icons: Record<string, React.ReactNode> = {
   linkedin: <LinkedInIcon size={17} />,
 };
 
-// Form-to-email. If NEXT_PUBLIC_WEB3FORMS_KEY is set, Web3Forms is used;
-// otherwise FormSubmit (https://formsubmit.co) delivers to site.email with no key.
-// FormSubmit sends a one-time "Activate Form" email on the first submission.
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-
-const CALL_MESSAGE = `Hi ${site.firstName}, I'd like to book a ${site.meetingLength} call.\n\nTopic: \nTimes that work for me (with timezone): `;
 
 function BookCall({ onRequest }: { onRequest: () => void }) {
   const external = Boolean(site.bookingUrl);
@@ -67,21 +63,21 @@ function BookCall({ onRequest }: { onRequest: () => void }) {
           <div className="flex shrink-0 flex-col items-stretch gap-2 md:w-60">
             {external ? (
               <a href={site.bookingUrl} target="_blank" rel="noreferrer" className="btn-primary flex h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-semibold hover:scale-[1.01]">
-              {external ? "Pick a time" : "Request a call"}
+              Pick a time
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10m0 0L8.5 3.5M13 8l-4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
             ) : (
-              <button type="button" onClick={onRequest} className="btn-primary flex h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-semibold hover:scale-[1.01]">
-              {external ? "Pick a time" : "Request a call"}
+              <button type="button" onClick={onRequest} aria-haspopup="dialog" className="btn-primary flex h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-semibold hover:scale-[1.01]">
+              Pick a time
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10m0 0L8.5 3.5M13 8l-4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
             )}
             <p className="text-center text-xs text-muted">
-              {external ? "You'll get an invite right away." : "Adds a call request to the form below — I'll reply with an invite."}
+              {external ? "You'll get an invite right away." : "Choose a slot — I'll confirm with a Meet invite."}
             </p>
           </div>
         </div>
@@ -92,18 +88,9 @@ function BookCall({ onRequest }: { onRequest: () => void }) {
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const formRef = useRef<HTMLFormElement>(null);
 
-  // "Request a call" stays on the page: pre-fill the message and jump to the form.
-  const requestCall = () => {
-    const form = formRef.current;
-    if (!form) return;
-    const msg = form.elements.namedItem("message") as HTMLTextAreaElement | null;
-    if (msg && !msg.value.trim()) msg.value = CALL_MESSAGE;
-    form.scrollIntoView({ behavior: "smooth", block: "center" });
-    const name = form.elements.namedItem("name") as HTMLInputElement | null;
-    setTimeout(() => (name && !name.value ? name : msg)?.focus({ preventScroll: true }), 450);
-  };
+  const [schedulerOpen, setSchedulerOpen] = useState(false);
+  const closeScheduler = useCallback(() => setSchedulerOpen(false), []);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -111,46 +98,18 @@ export function Contact() {
     const data = new FormData(form);
 
     setStatus("sending");
-    const subject = `Portfolio contact from ${data.get("name")}`;
-    try {
-      // Web3Forms if a key is configured, otherwise FormSubmit (no key needed).
-      // Either way the message goes straight to the inbox — no mail app opens.
-      const res = WEB3FORMS_KEY
-        ? await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              access_key: WEB3FORMS_KEY,
-              subject,
-              from_name: "Portfolio contact form",
-              name: data.get("name"),
-              email: data.get("email"),
-              message: data.get("message"),
-              botcheck: data.get("botcheck"),
-            }),
-          })
-        : await fetch(`https://formsubmit.co/ajax/${site.email}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              _subject: subject,
-              _template: "table",
-              _captcha: "false",
-              _honey: data.get("botcheck") ? "bot" : "",
-              name: data.get("name"),
-              email: data.get("email"),
-              message: data.get("message"),
-            }),
-          });
-      const json = await res.json();
-      if (json?.success === true || json?.success === "true") {
-        setStatus("sent");
-        form.reset();
-        setTimeout(() => setStatus("idle"), 3000);
-      } else {
-        setStatus("error");
-      }
-    } catch {
+    const ok = await sendMessage({
+      subject: `Portfolio contact from ${data.get("name")}`,
+      name: String(data.get("name") ?? ""),
+      email: String(data.get("email") ?? ""),
+      message: String(data.get("message") ?? ""),
+      botcheck: Boolean(data.get("botcheck")),
+    });
+    if (ok) {
+      setStatus("sent");
+      form.reset();
+      setTimeout(() => setStatus("idle"), 4000);
+    } else {
       setStatus("error");
     }
   };
@@ -163,7 +122,8 @@ export function Contact() {
         subtitle="I'm open to frontend roles and freelance work. Book a quick call or drop a message — I usually reply within a day."
       />
       <div className="mt-12">
-        <BookCall onRequest={requestCall} />
+        <BookCall onRequest={() => setSchedulerOpen(true)} />
+        <CallScheduler open={schedulerOpen} onClose={closeScheduler} />
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.6fr]">
           <ul className="min-w-0 space-y-4">
@@ -204,7 +164,6 @@ export function Contact() {
 
           <Reveal delay={150} className="min-w-0">
             <form
-              ref={formRef}
               onSubmit={onSubmit}
               className="rounded-3xl border border-line bg-panel p-6 sm:p-8 md:p-10"
             >

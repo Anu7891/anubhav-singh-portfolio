@@ -133,6 +133,16 @@ export const skillCategories = [
 
 export type ProjectShot = { label: string; src?: string };
 
+/** Descriptive alt text for project screenshots, read out by screen readers. */
+const shotNames: Record<string, string> = {
+  homepage: "homepage", listing: "product listing page", plp: "product listing page", product: "product detail page",
+  pdp: "product detail page", cart: "shopping cart", checkout: "checkout page", wallet: "wallet and rewards page",
+  builder: "build-your-own hamper builder", social: "social feed with shoppable posts", live: "live-selling video stream",
+  profile: "store profile page",
+};
+export const shotAlt = (project: string, label: string) =>
+  `Screenshot of the ${project} ${shotNames[label.toLowerCase()] ?? label}`;
+
 export type ProjectOverview = {
   summary: string;
   role: string;

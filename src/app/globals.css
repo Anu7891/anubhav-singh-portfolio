@@ -200,7 +200,7 @@ button:disabled { cursor: not-allowed; }
 .browser-bar { display: flex; align-items: center; gap: 7px; padding: 10px 13px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid var(--line); }
 .browser-dot { width: 10px; height: 10px; border-radius: 50%; }
 .browser-url {
-  margin-left: 8px; flex: 1; font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  margin-left: 8px; flex: 1; font-family: var(--font-mono); font-size: 11px; color: #a1a1aa;
   background: rgba(0, 0, 0, 0.3); padding: 5px 12px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .shot-btn { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; }
@@ -466,3 +466,10 @@ button:disabled { cursor: not-allowed; }
   .exp-line { transform: none; transition: none; }
   .exp-point, .exp-card.is-visible .exp-point { opacity: 1; transform: none; animation: none; }
 }
+
+/* Accessibility: accent-coloured TEXT uses a contrast-safe shade of the accent
+   (WCAG AA 4.5:1 on both themes), whatever accent the visitor picks. */
+:root { --accent-ink: color-mix(in oklab, var(--accent) 72%, white); }
+[data-theme="light"] { --accent-ink: color-mix(in oklab, var(--accent) 70%, black); }
+.text-indigo, .gradient-text-safe { color: var(--accent-ink); }
+[data-theme="light"] .text-emerald-500 { color: #047857; }

@@ -210,7 +210,7 @@ export function ThemeCustomizer() {
                     aria-hidden="true"
                   >
                     {active ? (
-                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                         <path
                           d="m3.5 8.5 3 3 6-7"
                           stroke="#fff"
