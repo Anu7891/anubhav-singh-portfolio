@@ -15,6 +15,13 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/anubhav-singh-50a197191",
   linkedinHandle: "/in/anubhav-singh-50a197191",
   resumeUrl: "/resume.pdf",
+  // Flip to true to show the "Side builds" section (and its mentions) again.
+  showSideBuilds: false,
+  // Paste your Calendly / Cal.com link here (e.g. "https://calendly.com/you/30min").
+  // Empty = the "Book a call" button opens a pre-filled email instead.
+  bookingUrl: "",
+  meetingLength: "30-min",
+  timezone: "IST (UTC+5:30)",
   heroChips: ["React.js", "Next.js", "TypeScript", "JavaScript", "Redux Toolkit", "Tailwind CSS", "Node.js", "Typesense"],
 };
 

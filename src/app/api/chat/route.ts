@@ -24,9 +24,7 @@ ${skillCategories.map((c) => `- ${c.title}: ${c.pills.join(", ")}`).join("\n")}
 
 PROJECTS:
 ${projects.map((p) => `- ${p.name} (${p.category}): ${p.description}`).join("\n")}
-SIDE BUILDS (personal projects):
-${sideBuilds.map((b) => `- ${b.name} [${b.status}]: ${b.description} Stack: ${b.stack.join(", ")}.`).join("\n")}
-
+${site.showSideBuilds ? `SIDE BUILDS (personal projects):\n${sideBuilds.map((b) => `- ${b.name} [${b.status}]: ${b.description} Stack: ${b.stack.join(", ")}.`).join("\n")}\n` : ""}
 CONTACT: Email ${site.email} · LinkedIn ${site.linkedin} · GitHub ${site.github}.`;
 
 type ChatMessage = { role: "user" | "assistant"; content: string };

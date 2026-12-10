@@ -14,6 +14,7 @@ import { SideBuilds } from "@/components/sections/SideBuilds";
 import { Stats } from "@/components/sections/Stats";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
+import { site } from "@/lib/data";
 
 export default function Home() {
   return (
@@ -28,7 +29,7 @@ export default function Home() {
         <About />
         <Experience />
         <Projects />
-        <SideBuilds />
+        {site.showSideBuilds && <SideBuilds />}
         <Skills />
         <Stats />
         <Testimonials />
