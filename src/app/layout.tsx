@@ -78,11 +78,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
-        {/* Set the theme before paint — default light, honour a saved choice, no flash. */}
+        {/* Set the theme and saved accent before paint — default light, no flash. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light';}catch(e){document.documentElement.dataset.theme='light';}})();",
+              "(function(){try{var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'light';var a=localStorage.getItem('accent'),b=localStorage.getItem('accent2');if(a&&b){d.style.setProperty('--accent',a);d.style.setProperty('--accent-2',b);}}catch(e){document.documentElement.dataset.theme='light';}})();",
           }}
         />
       </head>

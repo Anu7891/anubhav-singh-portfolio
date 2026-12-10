@@ -20,7 +20,7 @@ export function Hero() {
           {site.availability}
         </p>
 
-        <h1 className="animate-rise mt-8 text-6xl font-bold leading-[1.02] tracking-tight text-title md:whitespace-nowrap md:text-8xl [--rise-delay:100ms]">
+        <h1 className="animate-rise-lcp mt-8 text-6xl font-bold leading-[1.02] tracking-tight text-title md:whitespace-nowrap md:text-8xl">
           {site.firstName} <span className="gradient-text">{site.lastName}</span>
         </h1>
 
@@ -30,7 +30,7 @@ export function Hero() {
           <Typewriter phrases={["Frontend Developer", "React & Next.js Developer", "E-commerce frontend"]} />
         </p>
 
-        <p className="animate-rise mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-xl md:leading-relaxed [--rise-delay:240ms]">
+        <p className="animate-rise-lcp mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-xl md:leading-relaxed">
           {site.tagline}
         </p>
 

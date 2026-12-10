@@ -110,6 +110,9 @@ button:disabled { cursor: not-allowed; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 .animate-rise { animation: rise 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98) both; animation-delay: var(--rise-delay, 0ms); }
+/* Headline: slide in but stay visible from the first frame, so it counts as painted immediately (better LCP). */
+@keyframes rise-visible { from { opacity: 0.85; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.animate-rise-lcp { animation: rise-visible 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) both; }
 
 /* floating hero chips */
 @keyframes float {
@@ -133,7 +136,7 @@ button:disabled { cursor: not-allowed; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, .animate-rise { opacity: 1; transform: none; animation: none; transition: none; }
+  .reveal, .animate-rise, .animate-rise-lcp { opacity: 1; transform: none; animation: none; transition: none; }
   .float-chip, .orbit, .orbit-reverse { animation: none; }
   .bar-fill { width: var(--bar-w); transition: none; }
 }
@@ -441,3 +444,7 @@ button:disabled { cursor: not-allowed; }
   .browser-frame { transform: none; }
   .macwin-backdrop, .macwin { animation: none; }
 }
+
+/* Speed: the browser skips styling/layout/paint for sections that are off-screen
+   until they're about to scroll into view. */
+.lazy-section { content-visibility: auto; contain-intrinsic-size: auto 900px; }

@@ -1,9 +1,6 @@
 import { Nav } from "@/components/Nav";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { CommandPalette } from "@/components/CommandPalette";
-import { BackToTop } from "@/components/BackToTop";
-import { ChatBot } from "@/components/ChatBot";
-import { ThemeCustomizer } from "@/components/ThemeCustomizer";
+import { DeferredWidgets } from "@/components/DeferredWidgets";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
@@ -21,7 +18,6 @@ export default function Home() {
     <>
       <ScrollProgress />
       <Nav />
-      <CommandPalette />
       <main id="main">
         {/* Hero → About → Work Experience → Projects → Side builds → Skills →
             Achievements → Testimonials → Contact → Footer */}
@@ -36,9 +32,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <BackToTop />
-      <ThemeCustomizer />
-      <ChatBot />
+      <DeferredWidgets />
     </>
   );
 }

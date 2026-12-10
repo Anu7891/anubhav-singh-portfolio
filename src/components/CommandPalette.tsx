@@ -5,7 +5,7 @@ import { navLinks, site } from "@/lib/data";
 
 type Action = { label: string; hint: string; run: () => void };
 
-export function CommandPalette() {
+export function CommandPalette({ onReady }: { onReady?: () => void } = {}) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -44,10 +44,12 @@ export function CommandPalette() {
     const onOpen = () => setOpen(true);
     addEventListener("keydown", onKey);
     addEventListener("clipboard:palette", onOpen);
+    onReady?.();
     return () => {
       removeEventListener("keydown", onKey);
       removeEventListener("clipboard:palette", onOpen);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
