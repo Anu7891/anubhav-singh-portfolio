@@ -176,7 +176,7 @@ export function Contact() {
                     name="name"
                     required
                     placeholder="Jane Doe"
-                    className="mt-2.5 w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-indigo/60"
+                    className="mt-2.5 w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-[15px] text-ink transition-colors placeholder:text-muted"
                   />
                 </label>
                 <label className="block">
@@ -188,7 +188,7 @@ export function Contact() {
                     type="email"
                     required
                     placeholder="jane@company.com"
-                    className="mt-2.5 w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-indigo/60"
+                    className="mt-2.5 w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-[15px] text-ink transition-colors placeholder:text-muted"
                   />
                 </label>
               </div>
@@ -201,7 +201,7 @@ export function Contact() {
                   required
                   rows={4}
                   placeholder="Tell me about your project, role, or idea..."
-                  className="mt-2.5 w-full resize-none rounded-xl border border-line bg-bg/60 px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-indigo/60"
+                  className="mt-2.5 w-full resize-none rounded-xl border border-line bg-bg/60 px-4 py-3 text-[15px] text-ink transition-colors placeholder:text-muted"
                 />
               </label>
               {/* Honeypot — hidden from humans, catches bots. */}
