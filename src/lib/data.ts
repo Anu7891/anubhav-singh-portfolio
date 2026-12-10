@@ -6,7 +6,7 @@ export const site = {
   role: "Frontend Developer",
   tagline:
     "Frontend developer with 4+ years shipping React and Next.js commerce storefronts. I make pages fast, build component systems teams reuse, and own features end to end.",
-  availability: "Open to work — On-site · Hybrid · Remote",
+  availability: "Open to work · Immediate joiner · On-site · Hybrid · Remote",
   email: "singhanubhav1958@gmail.com",
   location: "Surat, Gujarat, India",
   shortLocation: "Surat, India",

@@ -161,9 +161,9 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
         aria-labelledby={titleId}
         aria-describedby={descId}
         onMouseDown={(e) => e.stopPropagation()}
-        className="animate-fade-in max-h-[94vh] w-full max-w-xl overflow-x-hidden overflow-y-auto rounded-t-2xl border border-line bg-bg p-5 shadow-2xl sm:rounded-2xl sm:p-7"
+        className="animate-fade-in flex max-h-[94dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl border border-line bg-bg shadow-2xl sm:rounded-2xl"
       >
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 pt-5 pb-4 sm:px-7 sm:pt-6">
           <div>
             <h2 id={titleId} className="text-xl font-bold text-ink sm:text-2xl">
               Book a {site.meetingLength} call
@@ -185,7 +185,7 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
         </div>
 
         {status === "sent" ? (
-          <div role="status" className="mt-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center">
+          <div role="status" className="m-5 rounded-2xl sm:m-7 border border-emerald-500/30 bg-emerald-500/10 p-6 text-center">
             <p className="text-lg font-semibold text-ink">Request sent</p>
             <p className="mt-1 text-[15px] text-muted">
               {chosenIst}. I&apos;ll email you an invite within a day.
@@ -195,7 +195,8 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
             </button>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="mt-5">
+          <form onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7">
             <fieldset>
               <legend className="text-sm font-semibold text-ink">1. Choose a day</legend>
               <div role="radiogroup" aria-label="Day" className="mt-3 grid grid-cols-5 gap-2">
@@ -284,19 +285,28 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
               </label>
               <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
             </fieldset>
+            </div>
+
+            <div className="shrink-0 border-t border-line bg-bg px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-7">
 
             <button
               type="submit"
               disabled={!slot || status === "sending"}
-              className="btn-primary mt-5 flex h-11 w-full items-center justify-center rounded-full text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-primary flex h-11 w-full items-center justify-center rounded-full text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-50"
             >
               {status === "sending" ? "Sending…" : slot ? `Request ${fmtIst(slot)} on ${day?.weekday} ${day?.d}` : "Request call"}
             </button>
-            <p aria-live="polite" className="mt-2 min-h-5 text-center text-sm">
-              {status === "error" && (
-                <span className="text-rose-600">Couldn&apos;t send. Please email me at {site.email}.</span>
+            <p className="mt-1.5 min-h-5 text-center text-xs text-muted">
+              <span role="alert" className={status === "error" ? "text-rose-600" : "sr-only"}>
+                {status === "error" ? `Couldn't send. Please email me at ${site.email}.` : ""}
+              </span>
+              {status === "error" ? null : slot ? (
+                `${day?.label}, ${fmtIst(slot)} IST`
+              ) : (
+                "Pick a day and time to continue"
               )}
             </p>
+            </div>
           </form>
         )}
       </div>

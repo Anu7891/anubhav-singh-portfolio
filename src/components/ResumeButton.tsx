@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { site } from "@/lib/data";
 
-const RESUME_FILE = "Anubhav-Singh-Resume.pdf";
+const RESUME_FILE = "Anubhav_Singh_Frontend_Engineer_Resume.pdf";
 // Hide Chrome's built-in PDF toolbar/side panel for a cleaner preview.
 const RESUME_SRC = `${site.resumeUrl}#toolbar=0&navpanes=0&view=FitH`;
 
