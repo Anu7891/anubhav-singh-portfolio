@@ -123,7 +123,7 @@ export function ThemeCustomizer() {
         <button
           ref={btnRef}
           onClick={toggle}
-          aria-label="Customize theme colour"
+          aria-label="Customize theme colour" title="Customize theme colour"
           aria-expanded={open}
           className="group relative flex size-13 items-center justify-center rounded-full border border-line bg-panel text-ink shadow-lg backdrop-blur-md transition-transform hover:scale-105"
         >
@@ -197,6 +197,7 @@ export function ThemeCustomizer() {
                   key={p.name}
                   onClick={() => pick(p.a, p.b)}
                   aria-label={p.name}
+                  title={p.name}
                   aria-pressed={active}
                   className={`group flex flex-col items-center gap-2 rounded-2xl border p-2.5 transition-all ${
                     active
@@ -248,6 +249,7 @@ export function ThemeCustomizer() {
                 value={accent}
                 onChange={(e) => pickCustom(e.target.value)}
                 aria-label="Custom accent colour"
+                title="Custom accent colour"
                 className="absolute -inset-2 size-[calc(100%+1rem)] cursor-pointer border-0 bg-transparent p-0"
               />
             </span>

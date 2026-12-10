@@ -18,7 +18,7 @@ export default function Home() {
     <>
       <ScrollProgress />
       <Nav />
-      <main id="main">
+      <main id="main" tabIndex={-1} className="outline-none">
         {/* Hero → About → Work Experience → Projects → Side builds → Skills →
             Achievements → Testimonials → Contact → Footer */}
         <Hero />

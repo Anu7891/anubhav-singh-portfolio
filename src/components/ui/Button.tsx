@@ -32,6 +32,7 @@ export function Button({ variant, className, children, ...rest }: ButtonAsButton
     return (
       <a className={cls} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
         {children}
+        {rest.target === "_blank" ? <span className="sr-only"> (opens in a new tab)</span> : null}
       </a>
     );
   }

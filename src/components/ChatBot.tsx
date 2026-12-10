@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site, experience, skillCategories, projects, stats } from "@/lib/data";
-import { useUIStore } from "@/lib/store/ui";
+import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
+import { closeChat, toggleChat } from "@/lib/store/uiSlice";
+import { sendChatMessage } from "@/lib/store/chatSlice";
 
 /* ------------------------------------------------------------------ */
 /* AskAnubhav — portfolio assistant. Talks to /api/chat (Groq, free    */
@@ -11,7 +13,6 @@ import { useUIStore } from "@/lib/store/ui";
 /* answer() below, so the bot always works.                             */
 /* ------------------------------------------------------------------ */
 
-type Msg = { from: "bot" | "user"; text: string };
 
 const suggestions = [
   "What's your experience?",
@@ -83,21 +84,16 @@ function answer(raw: string): string {
 }
 
 export function ChatBot() {
-  // Chat panel open/close lives in the global Zustand UI store.
-  const open = useUIStore((s) => s.chatOpen);
-  const toggleChat = useUIStore((s) => s.toggleChat);
-  const closeChat = useUIStore((s) => s.closeChat);
+  // Open/close and the conversation itself live in the Redux store.
+  const dispatch = useAppDispatch();
+  const open = useAppSelector((s) => s.ui.chatOpen);
+  const msgs = useAppSelector((s) => s.chat.messages);
+  const typing = useAppSelector((s) => s.chat.status === "loading");
   const [input, setInput] = useState("");
-  const [msgs, setMsgs] = useState<Msg[]>([
-    { from: "bot", text: "Hi, I'm Anubhav's assistant 👋 Ask me anything about his work — or tap a question below." },
-  ]);
   const listRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
 
-  // Local pending state drives the typing indicator; the POST to /api/chat is
-  // a plain fetch — no data-fetching library needed for a single request.
-  const [typing, setTyping] = useState(false);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -109,10 +105,10 @@ export function ChatBot() {
     const onDown = (e: MouseEvent) => {
       const t = e.target as Node;
       if (panelRef.current?.contains(t) || btnRef.current?.contains(t)) return;
-      closeChat();
+      dispatch(closeChat());
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeChat();
+      if (e.key === "Escape") dispatch(closeChat());
     };
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
@@ -122,38 +118,21 @@ export function ChatBot() {
     };
   }, [open]);
 
-  const send = async (text: string) => {
+  const send = (text: string) => {
     const clean = text.trim();
     if (!clean || typing) return;
-    const history = [...msgs, { from: "user" as const, text: clean }];
-    setMsgs(history);
     setInput("");
-    setTyping(true);
-    // Use the AI reply when available, else fall back to the offline answer().
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: history.map((m) => ({ role: m.from === "user" ? "user" : "assistant", content: m.text })),
-        }),
-      });
-      if (!res.ok) throw new Error("chat_unavailable");
-      const reply = (await res.json()).reply ?? "";
-      setMsgs((m) => [...m, { from: "bot", text: reply || answer(clean) }]);
-    } catch {
-      setMsgs((m) => [...m, { from: "bot", text: answer(clean) }]);
-    } finally {
-      setTyping(false);
-    }
+    // Redux thunk: posts to /api/chat, falls back to the offline answer().
+    dispatch(sendChatMessage({ text: clean, fallback: answer(clean) }));
   };
 
   return (
     <>
       <button
         ref={btnRef}
-        onClick={() => toggleChat()}
+        onClick={() => dispatch(toggleChat())}
         aria-label={open ? "Close chat" : "Chat with Anubhav's assistant"}
+        title={open ? "Close chat" : "Chat with Anubhav's assistant"}
         aria-expanded={open}
         className="fixed bottom-7 right-7 z-40 flex size-13 items-center justify-center rounded-full bg-ink text-bg shadow-lg shadow-indigo/30 transition-transform hover:scale-105"
       >
@@ -242,7 +221,7 @@ export function ChatBot() {
             />
             <button
               type="submit"
-              aria-label="Send"
+              aria-label="Send" title="Send"
               className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-bg transition-colors hover:bg-indigo disabled:opacity-40"
               disabled={!input.trim() || typing}
             >

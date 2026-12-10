@@ -60,6 +60,7 @@ function Visual({ p, onOpen }: { p: Project; onOpen: (src: string, label: string
             className="shot-btn"
             onClick={() => onOpen(p.image!, shotAlt(p.name, "homepage"))}
             aria-label={`Enlarge ${p.name} homepage screenshot`}
+            title={`Enlarge ${p.name} homepage screenshot`}
           >
             <Image
               className="shot-img"
@@ -127,13 +128,13 @@ function Body({ p, index, onOpenOverview }: { p: Project; index: number; onOpenO
       </ul>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         {p.overview ? (
-          <Button type="button" onClick={() => onOpenOverview(p)}>
-            View overview
+          <Button type="button" onClick={() => onOpenOverview(p)} aria-haspopup="dialog" title={`View ${p.name} case study`}>
+            View overview<span className="sr-only"> of {p.name}</span>
             <ExpandIcon />
           </Button>
         ) : null}
-        <Button href={p.url} target="_blank" rel="noreferrer" variant={p.overview ? "outline" : "primary"}>
-          Visit live site
+        <Button href={p.url} target="_blank" rel="noreferrer" variant={p.overview ? "outline" : "primary"} title={`Open ${p.name} live site in a new tab`}>
+          Visit live site<span className="sr-only">: {p.name}</span>
           <ArrowIcon />
         </Button>
       </div>
@@ -184,6 +185,7 @@ function Slider({ slides, alt, onOpen }: { slides: Slide[]; alt: string; onOpen:
             className="macwin-slide-btn"
             onClick={() => onOpen(s.src, shotAlt(alt, s.label))}
             aria-label={`Enlarge: ${shotAlt(alt, s.label)}`}
+            title={`Enlarge: ${shotAlt(alt, s.label)}`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="macwin-slide" src={s.src} alt={shotAlt(alt, s.label)} title={shotAlt(alt, s.label)} loading="lazy" decoding="async" />
@@ -194,15 +196,15 @@ function Slider({ slides, alt, onOpen }: { slides: Slide[]; alt: string; onOpen:
       {n > 1 ? (
         <>
           <span className="macwin-count">{i + 1} / {n}</span>
-          <button type="button" className="macwin-nav prev" aria-label="Previous image" onClick={() => scrollTo(i - 1)}>
+          <button type="button" className="macwin-nav prev" aria-label="Previous image" title="Previous image" onClick={() => scrollTo(i - 1)}>
             <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M15 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          <button type="button" className="macwin-nav next" aria-label="Next image" onClick={() => scrollTo(i + 1)}>
+          <button type="button" className="macwin-nav next" aria-label="Next image" title="Next image" onClick={() => scrollTo(i + 1)}>
             <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
           <div className="macwin-dots">
             {slides.map((s, d) => (
-              <button key={d} type="button" className={`macwin-dot${d === i ? " active" : ""}`} aria-label={`Go to ${s.label}`} onClick={() => scrollTo(d)} />
+              <button key={d} type="button" className={`macwin-dot${d === i ? " active" : ""}`} aria-label={`Go to ${s.label}`} title={`Go to ${s.label}`} onClick={() => scrollTo(d)} />
             ))}
           </div>
         </>
@@ -250,14 +252,14 @@ function ProjectModal({ p, onClose, onOpenImage }: { p: Project; onClose: () => 
         {/* Title bar with macOS traffic lights */}
         <div className="macwin-bar">
           <div className="macwin-lights">
-            <button type="button" className="macwin-light red" aria-label="Close overview" onClick={onClose}>
+            <button type="button" className="macwin-light red" aria-label="Close overview" title="Close overview" onClick={onClose}>
               <svg viewBox="0 0 12 12" width={8} height={8} aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="rgba(0,0,0,.55)" strokeWidth={1.4} strokeLinecap="round" /></svg>
             </button>
             <span className="macwin-light yellow" aria-hidden="true" />
             <span className="macwin-light green" aria-hidden="true" />
           </div>
           <div className="macwin-title">{host(p.url)}</div>
-          <a href={p.url} target="_blank" rel="noreferrer" className="macwin-open" aria-label="Open live site in new tab">
+          <a href={p.url} target="_blank" rel="noreferrer" className="macwin-open" aria-label="Open live site in new tab" title="Open live site in new tab">
             Open <ArrowIcon />
           </a>
         </div>
@@ -318,11 +320,11 @@ function ProjectModal({ p, onClose, onOpenImage }: { p: Project; onClose: () => 
             </ul>
 
             <div className="mt-9 flex flex-wrap items-center gap-3 border-t border-line pt-7">
-              <Button href={p.url} target="_blank" rel="noreferrer">
-                Visit live site
+              <Button href={p.url} target="_blank" rel="noreferrer" title={`Open ${p.name} live site in a new tab`}>
+                Visit live site<span className="sr-only">: {p.name}</span>
                 <ArrowIcon />
               </Button>
-              <Button type="button" variant="outline" onClick={onClose}>
+              <Button type="button" variant="outline" onClick={onClose} title="Close case study">
                 Close
               </Button>
             </div>
@@ -405,7 +407,7 @@ export function Projects() {
       {zoom && mounted
         ? createPortal(
         <div className="lightbox" onClick={() => setZoom(null)} role="dialog" aria-modal="true" aria-label={`Enlarged — ${zoom.label}`}>
-          <button type="button" className="lightbox-close" aria-label="Close preview" autoFocus onClick={() => setZoom(null)}>
+          <button type="button" className="lightbox-close" aria-label="Close preview" title="Close preview" autoFocus onClick={() => setZoom(null)}>
             <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
             </svg>

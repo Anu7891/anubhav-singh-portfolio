@@ -2,6 +2,8 @@
 
 import { type FormEvent, useCallback, useState } from "react";
 import { CallScheduler } from "../CallScheduler";
+import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
+import { closeScheduler, openScheduler } from "@/lib/store/uiSlice";
 import { SectionHeader } from "../ui/SectionHeader";
 import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
@@ -61,14 +63,14 @@ function BookCall({ onRequest }: { onRequest: () => void }) {
           </div>
           <div className="flex shrink-0 flex-col items-stretch gap-2 md:w-60">
             {external ? (
-              <a href={site.bookingUrl} target="_blank" rel="noreferrer" className="btn-primary flex h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-semibold hover:scale-[1.01]">
+              <a href={site.bookingUrl} target="_blank" rel="noreferrer" title="Open my booking calendar (new tab)" className="btn-primary flex h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-semibold hover:scale-[1.01]">
               Pick a time
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10m0 0L8.5 3.5M13 8l-4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
             ) : (
-              <button type="button" onClick={onRequest} aria-haspopup="dialog" className="btn-primary flex h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-semibold hover:scale-[1.01]">
+              <button type="button" onClick={onRequest} aria-haspopup="dialog" title="Choose a day and time for a 30-minute call" className="btn-primary flex h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-semibold hover:scale-[1.01]">
               Pick a time
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10m0 0L8.5 3.5M13 8l-4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -88,8 +90,10 @@ function BookCall({ onRequest }: { onRequest: () => void }) {
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  const [schedulerOpen, setSchedulerOpen] = useState(false);
-  const closeScheduler = useCallback(() => setSchedulerOpen(false), []);
+  // Booking dialog open state lives in Redux.
+  const dispatch = useAppDispatch();
+  const schedulerOpen = useAppSelector((s) => s.ui.schedulerOpen);
+  const onCloseScheduler = useCallback(() => dispatch(closeScheduler()), [dispatch]);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -122,8 +126,8 @@ export function Contact() {
         subtitle="I'm open to frontend roles and freelance work. Book a quick call or drop a message — I usually reply within a day."
       />
       <div className="mt-12">
-        <BookCall onRequest={() => setSchedulerOpen(true)} />
-        <CallScheduler open={schedulerOpen} onClose={closeScheduler} />
+        <BookCall onRequest={() => dispatch(openScheduler())} />
+        <CallScheduler open={schedulerOpen} onClose={onCloseScheduler} />
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.6fr]">
           <ul className="min-w-0 space-y-4">
@@ -148,10 +152,12 @@ export function Contact() {
                       <a
                         href={c.href}
                         target={c.href.startsWith("http") ? "_blank" : undefined}
+                        title={c.href.startsWith("http") ? `Open my ${c.label} (new tab)` : `Email me at ${c.value}`}
                         rel="noreferrer"
                         className="block rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-indigo/40"
                       >
                         {inner}
+                        {c.href.startsWith("http") ? <span className="sr-only"> (opens in a new tab)</span> : null}
                       </a>
                     ) : (
                       <div className="rounded-2xl border border-line bg-panel p-5">{inner}</div>
@@ -209,6 +215,7 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={status === "sending"}
+                title="Send your message to my inbox"
                 className="btn-primary mt-8 flex h-13 w-full items-center justify-center gap-2.5 rounded-full text-[15px] font-semibold hover:scale-[1.01] disabled:opacity-60"
               >
                 {status === "sending" ? "Sending…" : "Send message"}

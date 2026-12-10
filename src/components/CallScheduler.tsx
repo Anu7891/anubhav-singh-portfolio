@@ -176,7 +176,7 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
             type="button"
             onClick={onClose}
             className="grid size-10 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors hover:text-ink"
-            aria-label="Close booking dialog"
+            aria-label="Close booking dialog" title="Close booking dialog"
           >
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3 3l10 10M13 3 3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />

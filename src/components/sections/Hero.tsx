@@ -39,7 +39,7 @@ export function Hero() {
             </p>
 
             <div className="animate-rise mt-10 flex flex-wrap items-center gap-3 [--rise-delay:200ms]">
-              <a href="#contact" className="btn-primary flex h-12 items-center gap-2 px-6 text-[15px] font-semibold">
+              <a href="#contact" title="Jump to the contact section" className="btn-primary flex h-12 items-center gap-2 px-6 text-[15px] font-semibold">
                 Get in touch
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3 8h10m0 0L8.5 3.5M13 8l-4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -53,7 +53,7 @@ export function Hero() {
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`${label} (opens in a new tab)`}
+                    aria-label={`${label} (opens in a new tab)`} title={`${label} (opens in a new tab)`}
                     className="flex size-12 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-ink"
                   >
                     <Icon />
@@ -61,7 +61,7 @@ export function Hero() {
                 ))}
                 <a
                   href={`mailto:${site.email}`}
-                  aria-label={`Email ${site.email}`}
+                  aria-label={`Email ${site.email}`} title={`Email ${site.email}`}
                   className="flex size-12 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-ink"
                 >
                   <MailIcon />

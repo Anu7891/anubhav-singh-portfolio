@@ -20,9 +20,11 @@ export function Footer() {
                 href={s.href}
                 target="_blank"
                 rel="noreferrer"
+                title={`${s.label} profile (opens in a new tab)`}
                 className="flex h-10 items-center rounded-full border border-line bg-panel px-4 text-sm text-muted transition-colors hover:text-ink"
               >
                 {s.label}
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           ))}
