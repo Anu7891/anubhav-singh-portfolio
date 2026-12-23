@@ -2,12 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { navLinks, site } from "@/lib/data";
-import { useUIStore } from "@/lib/store/ui";
+import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
+import { closePalette, setInspecting } from "@/lib/store/uiSlice";
 
 type Action = { label: string; hint: string; run: () => void };
 
-export function CommandPalette({ onReady }: { onReady?: () => void } = {}) {
-  const [open, setOpen] = useState(false);
+export function CommandPalette() {
+  // Open state lives in Redux; the ⌘K shortcut is handled in DeferredWidgets.
+  const dispatch = useAppDispatch();
+  const open = useAppSelector((s) => s.ui.paletteOpen);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -23,7 +26,7 @@ export function CommandPalette({ onReady }: { onReady?: () => void } = {}) {
       run: () => navigator.clipboard.writeText(site.email),
     },
     ...(matchMedia("(hover: hover) and (pointer: fine)").matches
-      ? [{ label: "Inspect this site", hint: "See the component behind each part", run: () => useUIStore.getState().setInspecting(true) }]
+      ? [{ label: "Inspect this site", hint: "See the component behind each part", run: () => dispatch(setInspecting(true)) }]
       : []),
     { label: "View source code", hint: "This site's repo", run: () => window.open(site.repo) },
     { label: "Open GitHub", hint: site.githubHandle, run: () => window.open(site.github) },
@@ -39,23 +42,13 @@ export function CommandPalette({ onReady }: { onReady?: () => void } = {}) {
   );
 
   useEffect(() => {
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setOpen((o) => !o);
-      }
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") dispatch(closePalette());
     };
-    const onOpen = () => setOpen(true);
     addEventListener("keydown", onKey);
-    addEventListener("clipboard:palette", onOpen);
-    onReady?.();
-    return () => {
-      removeEventListener("keydown", onKey);
-      removeEventListener("clipboard:palette", onOpen);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    return () => removeEventListener("keydown", onKey);
+  }, [open, dispatch]);
 
   useEffect(() => {
     if (open) {
@@ -69,7 +62,7 @@ export function CommandPalette({ onReady }: { onReady?: () => void } = {}) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[18vh] backdrop-blur-sm"
-      onClick={() => setOpen(false)}
+      onClick={() => dispatch(closePalette())}
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
@@ -91,7 +84,7 @@ export function CommandPalette({ onReady }: { onReady?: () => void } = {}) {
               <button
                 onClick={() => {
                   a.run();
-                  setOpen(false);
+                  dispatch(closePalette());
                 }}
                 className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-left text-sm text-ink transition-colors hover:bg-panel-strong"
               >

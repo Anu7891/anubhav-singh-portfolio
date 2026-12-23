@@ -150,7 +150,7 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
   };
 
   const pill =
-    "cursor-pointer rounded-xl border border-line bg-bg/60 text-ink transition-colors hover:border-indigo/50 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-indigo";
+    "cursor-pointer rounded-lg border border-line bg-panel text-ink transition-colors hover:border-indigo/50 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-indigo";
 
   return createPortal(
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-6" onMouseDown={onClose}>
@@ -161,9 +161,9 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
         aria-labelledby={titleId}
         aria-describedby={descId}
         onMouseDown={(e) => e.stopPropagation()}
-        className="animate-fade-in max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-3xl border border-line bg-bg p-6 shadow-2xl sm:rounded-3xl sm:p-8"
+        className="animate-fade-in flex max-h-[94dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl border border-line bg-bg shadow-2xl sm:rounded-2xl"
       >
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 pt-5 pb-4 sm:px-7 sm:pt-6">
           <div>
             <h2 id={titleId} className="text-xl font-bold text-ink sm:text-2xl">
               Book a {site.meetingLength} call
@@ -176,7 +176,7 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
             type="button"
             onClick={onClose}
             className="grid size-10 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors hover:text-ink"
-            aria-label="Close booking dialog"
+            aria-label="Close booking dialog" title="Close booking dialog"
           >
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3 3l10 10M13 3 3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -185,7 +185,7 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
         </div>
 
         {status === "sent" ? (
-          <div role="status" className="mt-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center">
+          <div role="status" className="m-5 rounded-2xl sm:m-7 border border-emerald-500/30 bg-emerald-500/10 p-6 text-center">
             <p className="text-lg font-semibold text-ink">Request sent</p>
             <p className="mt-1 text-[15px] text-muted">
               {chosenIst}. I&apos;ll email you an invite within a day.
@@ -195,12 +195,13 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
             </button>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="mt-6">
+          <form onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7">
             <fieldset>
               <legend className="text-sm font-semibold text-ink">1. Choose a day</legend>
-              <div role="radiogroup" aria-label="Day" className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-2">
+              <div role="radiogroup" aria-label="Day" className="mt-3 grid grid-cols-5 gap-2">
                 {days.map((d) => (
-                  <label key={d.key} className="shrink-0">
+                  <label key={d.key} className="min-w-0">
                     <input
                       type="radio"
                       name="day"
@@ -213,16 +214,16 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
                       className="peer sr-only"
                       aria-label={d.label}
                     />
-                    <span className={`flex w-16 flex-col items-center py-2.5 ${pill}`} aria-hidden="true">
+                    <span className={`flex flex-col items-center py-1.5 ${pill}`} aria-hidden="true">
                       <span className="text-[11px] font-semibold uppercase">{d.weekday}</span>
-                      <span className="text-lg font-bold">{d.d}</span>
+                      <span className="text-base font-semibold">{d.d}</span>
                     </span>
                   </label>
                 ))}
               </div>
             </fieldset>
 
-            <fieldset className="mt-5">
+            <fieldset className="mt-4">
               <legend className="text-sm font-semibold text-ink">2. Choose a time (IST)</legend>
               <div role="radiogroup" aria-label={`Time on ${day?.label}`} className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {day &&
@@ -241,8 +242,8 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
                           aria-label={spoken}
                           required
                         />
-                        <span className={`flex flex-col items-center px-3 py-2.5 ${pill}`} aria-hidden="true">
-                          <span className="text-[15px] font-semibold">{fmtIst(t)}</span>
+                        <span className={`flex flex-col items-center px-3 py-2 ${pill}`} aria-hidden="true">
+                          <span className="text-sm font-semibold">{fmtIst(t)}</span>
                           {!visitorInIst && <span className="text-[11px]">{local} your time</span>}
                         </span>
                       </label>
@@ -251,7 +252,7 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
               </div>
             </fieldset>
 
-            <fieldset className="mt-6" disabled={!slot}>
+            <fieldset className="mt-4" disabled={!slot}>
               <legend className="text-sm font-semibold text-ink">3. Your details</legend>
               {!slot && <p className="mt-1 text-xs text-muted">Pick a time first.</p>}
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -261,7 +262,7 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
                     name="name"
                     required
                     autoComplete="name"
-                    className="mt-1 w-full rounded-xl border border-line bg-bg/60 px-4 py-2.5 text-[15px] text-ink outline-none focus:border-indigo/60 disabled:opacity-50"
+                    className="mt-1 w-full rounded-lg border border-line bg-panel px-3.5 py-2 text-[15px] text-ink disabled:opacity-50"
                   />
                 </label>
                 <label className="block">
@@ -271,7 +272,7 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
                     type="email"
                     required
                     autoComplete="email"
-                    className="mt-1 w-full rounded-xl border border-line bg-bg/60 px-4 py-2.5 text-[15px] text-ink outline-none focus:border-indigo/60 disabled:opacity-50"
+                    className="mt-1 w-full rounded-lg border border-line bg-panel px-3.5 py-2 text-[15px] text-ink disabled:opacity-50"
                   />
                 </label>
               </div>
@@ -279,24 +280,33 @@ export function CallScheduler({ open, onClose }: { open: boolean; onClose: () =>
                 <span className="text-xs font-medium text-muted">What would you like to talk about? (optional)</span>
                 <input
                   name="topic"
-                  className="mt-1 w-full rounded-xl border border-line bg-bg/60 px-4 py-2.5 text-[15px] text-ink outline-none focus:border-indigo/60 disabled:opacity-50"
+                  className="mt-1 w-full rounded-lg border border-line bg-panel px-3.5 py-2 text-[15px] text-ink disabled:opacity-50"
                 />
               </label>
               <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
             </fieldset>
+            </div>
+
+            <div className="shrink-0 border-t border-line bg-bg px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-7">
 
             <button
               type="submit"
               disabled={!slot || status === "sending"}
-              className="btn-primary mt-6 flex h-12 w-full items-center justify-center rounded-full text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-primary flex h-11 w-full items-center justify-center rounded-full text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-50"
             >
               {status === "sending" ? "Sending…" : slot ? `Request ${fmtIst(slot)} on ${day?.weekday} ${day?.d}` : "Request call"}
             </button>
-            <p aria-live="polite" className="mt-3 min-h-5 text-center text-sm">
-              {status === "error" && (
-                <span className="text-rose-600">Couldn&apos;t send. Please email me at {site.email}.</span>
+            <p className="mt-1.5 min-h-5 text-center text-xs text-muted">
+              <span role="alert" className={status === "error" ? "text-rose-600" : "sr-only"}>
+                {status === "error" ? `Couldn't send. Please email me at ${site.email}.` : ""}
+              </span>
+              {status === "error" ? null : slot ? (
+                `${day?.label}, ${fmtIst(slot)} IST`
+              ) : (
+                "Pick a day and time to continue"
               )}
             </p>
+            </div>
           </form>
         )}
       </div>

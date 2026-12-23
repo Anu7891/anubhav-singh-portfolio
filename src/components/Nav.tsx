@@ -1,15 +1,16 @@
 "use client";
 
+import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
+import { openPalette, setInspecting } from "@/lib/store/uiSlice";
+
 import { useEffect, useState } from "react";
 import { navLinks, site } from "@/lib/data";
-import { useUIStore } from "@/lib/store/ui";
 
 export function Nav() {
   const [theme, setTheme] = useState<"dark" | "light">("light");
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
-  const inspecting = useUIStore((s) => s.inspecting);
-  const setInspecting = useUIStore((s) => s.setInspecting);
+  const inspecting = useAppSelector((s) => s.ui.inspecting);
 
   // Highlight the nav link of the section currently on screen.
   useEffect(() => {
@@ -66,7 +67,8 @@ export function Nav() {
     localStorage.setItem("theme", next);
   };
 
-  const openPalette = () => dispatchEvent(new CustomEvent("clipboard:palette"));
+  const dispatch = useAppDispatch();
+  const showPalette = () => dispatch(openPalette());
 
   return (
     <header data-source="src/components/Nav.tsx" className="fixed inset-x-0 top-4 z-40 px-4">
@@ -78,10 +80,11 @@ export function Nav() {
       </a>
       <nav
         aria-label="Primary"
+        title="Primary"
         className="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border border-line bg-bg/85 px-3 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] backdrop-blur-xl"
       >
-        <a href="#main" className="flex items-center gap-2.5 pl-1">
-          <span className="flex size-9 items-center justify-center rounded-full bg-ink text-xs font-bold text-bg">
+        <a href="#main" title="Back to top" className="flex min-h-11 items-center gap-2.5 pl-1">
+          <span className="flex size-9 items-center justify-center rounded-full bg-ink text-xs font-bold text-bg" aria-hidden="true">
             {site.initials}
           </span>
           <span className="truncate text-[15px] font-semibold text-ink">{site.name}</span>
@@ -92,6 +95,7 @@ export function Nav() {
             <li key={link.href}>
               <a
                 href={link.href}
+                title={`Go to ${link.label}`}
                 aria-current={activeId === link.href.slice(1) ? "true" : undefined}
                 className={`rounded-full px-4 py-2 text-sm transition-colors hover:bg-panel-strong hover:text-ink ${
                   activeId === link.href.slice(1) ? "bg-panel-strong text-ink" : "text-muted"
@@ -108,7 +112,7 @@ export function Nav() {
           <button
             type="button"
             data-inspect-ui
-            onClick={() => setInspecting(!inspecting)}
+            onClick={() => dispatch(setInspecting(!inspecting))}
             aria-pressed={inspecting}
             title="See the React component behind each part of this page"
             className={`hidden items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors lg:pointer-fine:flex ${
@@ -121,7 +125,9 @@ export function Nav() {
             Inspect
           </button>
           <button
-            onClick={openPalette}
+            onClick={showPalette}
+            title="Search the site (Ctrl+K)"
+            aria-haspopup="dialog"
             className="hidden items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 text-sm text-muted transition-colors hover:text-ink md:flex"
           >
             Search
@@ -129,7 +135,7 @@ export function Nav() {
           </button>
           <button
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
             className="flex size-10 items-center justify-center rounded-full border border-line bg-panel text-ink transition-colors hover:border-indigo/50"
           >
             {theme === "dark" ? (
@@ -147,6 +153,7 @@ export function Nav() {
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
+            title={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             className="flex size-10 items-center justify-center rounded-full border border-line bg-panel text-ink transition-colors hover:border-indigo/50 lg:hidden"
@@ -167,7 +174,7 @@ export function Nav() {
         <>
           <button
             type="button"
-            aria-label="Close menu"
+            aria-label="Close menu" title="Close menu"
             tabIndex={-1}
             className="fixed inset-0 -z-10 cursor-default bg-black/20 backdrop-blur-[2px] lg:hidden"
             onClick={() => setMenuOpen(false)}
@@ -181,6 +188,7 @@ export function Nav() {
                 <li key={link.href}>
                   <a
                     href={link.href}
+                    title={`Go to ${link.label}`}
                     onClick={() => setMenuOpen(false)}
                     className={`flex min-h-12 items-center justify-between rounded-2xl px-4 text-[15px] transition-colors hover:bg-panel-strong ${
                       activeId === link.href.slice(1) ? "bg-panel-strong font-medium text-ink" : "text-ink/85"

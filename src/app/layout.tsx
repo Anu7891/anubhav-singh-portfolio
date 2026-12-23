@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { site } from "@/lib/data";
 import "./globals.css";
+import { StoreProvider } from "@/components/StoreProvider";
 
 const plex = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -94,7 +95,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className="font-sans">
         <div className="glow-field" aria-hidden="true" />
-        {children}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-bg"
+        >
+          Skip to main content
+        </a>
+        <StoreProvider>{children}</StoreProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

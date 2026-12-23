@@ -66,9 +66,9 @@ export const journey = [
     ],
   },
   {
-    when: "Sep 2020 – Nov 2022",
+    when: "Sep 2020 – Sep 2022",
     title: "Career switch to web development",
-    points: ["Taught myself **JavaScript and React** while working in the family business.", "Completed the **upGrad Full Stack Web Development** certification."],
+    points: ["Taught myself **JavaScript and React** while working in the family business.", "Joined **3Embed** in Oct 2022 and completed the **upGrad Full Stack Web Development** certification (Nov 2022)."],
   },
   { when: "2016 – 2020", title: "B.E. Mechanical Engineering · MGITER Navsari", points: ["CGPA **8.69 / 10**."] },
 ];

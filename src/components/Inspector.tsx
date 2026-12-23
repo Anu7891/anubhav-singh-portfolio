@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useUIStore } from "@/lib/store/ui";
+import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
+import { setInspecting } from "@/lib/store/uiSlice";
 import { sourceUrl } from "@/lib/source";
 
 type Hit = { path: string; top: number; left: number; width: number; height: number };
@@ -11,12 +12,12 @@ type Hit = { path: string; top: number; left: number; width: number; height: num
  * read that file on GitHub. Components opt in with a `data-source` path.
  */
 export function Inspector() {
-  const inspecting = useUIStore((s) => s.inspecting);
+  const inspecting = useAppSelector((s) => s.ui.inspecting);
   return inspecting ? <InspectorOverlay /> : null;
 }
 
 function InspectorOverlay() {
-  const setInspecting = useUIStore((s) => s.setInspecting);
+  const dispatch = useAppDispatch();
   const [hit, setHit] = useState<Hit | null>(null);
 
   useEffect(() => {
@@ -49,7 +50,7 @@ function InspectorOverlay() {
       const path = find(target)?.dataset.source;
       if (path) window.open(sourceUrl(path), "_blank", "noopener,noreferrer");
     };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setInspecting(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && dispatch(setInspecting(false));
 
     const controller = new AbortController();
     const opts = { capture: true, signal: controller.signal };
@@ -62,7 +63,7 @@ function InspectorOverlay() {
       controller.abort();
       delete root.dataset.inspecting;
     };
-  }, [setInspecting]);
+  }, [dispatch]);
 
   const file = hit?.path.split("/").pop() ?? "";
   // Above the component when there's room, otherwise pinned inside its top edge.
@@ -82,7 +83,7 @@ function InspectorOverlay() {
         <p role="status" className="min-w-0 truncate">
           {hit ? hit.path : "Hover the page, then click to open its source"}
         </p>
-        <button type="button" onClick={() => setInspecting(false)}>
+        <button type="button" onClick={() => dispatch(setInspecting(false))}>
           Exit <kbd>Esc</kbd>
         </button>
       </div>
