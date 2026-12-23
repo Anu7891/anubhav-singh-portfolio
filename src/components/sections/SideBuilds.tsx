@@ -5,6 +5,8 @@ import { Section } from "../ui/Section";
 import { Tag } from "../ui/Tag";
 import { sideBuilds, type SideBuild } from "@/lib/data";
 
+const SOURCE = "src/components/sections/SideBuilds.tsx";
+
 const statusStyle: Record<SideBuild["status"], string> = {
   Live: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600",
   "Coming soon": "border-amber-500/30 bg-amber-500/10 text-amber-600",
@@ -48,7 +50,7 @@ function Preview({ build }: { build: SideBuild }) {
           src={build.image}
           alt={`${build.name} screenshot`}
           fill
-          sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+          sizes="(min-width: 1152px) 550px, (min-width: 768px) 50vw, 100vw"
           className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
       ) : (
@@ -68,13 +70,13 @@ function ArrowIcon() {
 
 export function SideBuilds() {
   return (
-    <Section id="builds">
+    <Section id="builds" source={SOURCE}>
       <SectionHeader
-        label="Side builds"
+        source={SOURCE}
         title="Things I build after work."
         subtitle="Personal projects where I own everything — product, frontend, backend and deploy."
       />
-      <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
         {sideBuilds.map((b, i) => (
           <Reveal key={b.name} delay={i * 90} className="h-full">
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg hover:shadow-indigo/10">

@@ -3,11 +3,13 @@ import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 import { testimonials } from "@/lib/data";
 
+const SOURCE = "src/components/sections/Testimonials.tsx";
+
 export function Testimonials() {
   if (testimonials.length === 0) return null;
   return (
-    <Section id="testimonials">
-      <SectionHeader index="06" label="Kind words" title="What colleagues say." />
+    <Section id="testimonials" source={SOURCE}>
+      <SectionHeader source={SOURCE} title="What colleagues say." />
       <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <li key={t.name}>

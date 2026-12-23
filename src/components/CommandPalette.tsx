@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { navLinks, site } from "@/lib/data";
+import { useUIStore } from "@/lib/store/ui";
 
 type Action = { label: string; hint: string; run: () => void };
 
@@ -21,6 +22,10 @@ export function CommandPalette({ onReady }: { onReady?: () => void } = {}) {
       hint: site.email,
       run: () => navigator.clipboard.writeText(site.email),
     },
+    ...(matchMedia("(hover: hover) and (pointer: fine)").matches
+      ? [{ label: "Inspect this site", hint: "See the component behind each part", run: () => useUIStore.getState().setInspecting(true) }]
+      : []),
+    { label: "View source code", hint: "This site's repo", run: () => window.open(site.repo) },
     { label: "Open GitHub", hint: site.githubHandle, run: () => window.open(site.github) },
     { label: "Open LinkedIn", hint: site.linkedinHandle, run: () => window.open(site.linkedin) },
     { label: "Download résumé", hint: "PDF", run: () => window.open(site.resumeUrl) },

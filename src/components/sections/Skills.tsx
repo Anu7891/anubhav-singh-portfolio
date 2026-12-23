@@ -6,6 +6,8 @@ import { IconBadge } from "../ui/IconBadge";
 import { TechMarquee } from "../ui/TechMarquee";
 import { skillCategories, topSkills, keySkills } from "@/lib/data";
 
+const SOURCE = "src/components/sections/Skills.tsx";
+
 const icons: Record<string, ReactNode> = {
   code: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} width={16} height={16} aria-hidden="true">
@@ -57,10 +59,9 @@ const icons: Record<string, ReactNode> = {
 
 export function Skills() {
   return (
-    <Section id="skills">
+    <Section id="skills" source={SOURCE}>
       <SectionHeader
-        index="04"
-        label="Skills"
+        source={SOURCE}
         title="Core skills."
         subtitle="What I bring to a frontend team — each backed by production work at 3Embed."
       />
@@ -88,34 +89,24 @@ export function Skills() {
         <TechMarquee />
       </Reveal>
 
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
-        {skillCategories.map((c, i) => (
-          <Reveal key={c.title} delay={(i % 2) * 80}>
-            <div className="group h-full rounded-3xl border border-line bg-panel p-6 transition-colors hover:border-indigo/30">
-              <h3 className="mb-4 flex items-center gap-2.5 text-[15px] font-semibold text-ink">
-                <IconBadge className="size-8 rounded-lg shadow-sm transition-transform group-hover:scale-110">
-                  {icons[c.icon]}
-                </IconBadge>
-                {c.title}
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {c.pills.map((p) => (
-                  <li
-                    key={p}
-                    className={
-                      keySkills.has(p)
-                        ? "rounded-lg border border-indigo/40 bg-indigo/10 px-3 py-1.5 text-[13px] font-semibold text-indigo"
-                        : "rounded-lg border border-line bg-panel-strong px-3 py-1.5 text-[13px] text-muted"
-                    }
-                  >
-                    {p}
-                  </li>
-                ))}
-              </ul>
+      <Reveal className="mt-10">
+        <dl className="border-t border-line">
+          {skillCategories.map((c) => (
+            <div key={c.title} className="grid gap-x-8 gap-y-2 border-b border-line py-5 md:grid-cols-[14rem_1fr]">
+              <dt className="text-[15px] font-semibold text-ink">{c.title}</dt>
+              <dd>
+                <ul className="flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[13px] leading-relaxed">
+                  {c.pills.map((p) => (
+                    <li key={p} className={keySkills.has(p) ? "font-medium text-ink" : "text-muted"}>
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
             </div>
-          </Reveal>
-        ))}
-      </div>
+          ))}
+        </dl>
+      </Reveal>
     </Section>
   );
 }

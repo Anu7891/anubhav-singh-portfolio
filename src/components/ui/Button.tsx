@@ -30,13 +30,13 @@ export function Button({ variant, className, children, ...rest }: ButtonAsButton
 
   if ("href" in rest && rest.href !== undefined) {
     return (
-      <a className={cls} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
+      <a data-source="src/components/ui/Button.tsx" className={cls} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
         {children}
       </a>
     );
   }
   return (
-    <button className={cls} {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}>
+    <button data-source="src/components/ui/Button.tsx" className={cls} {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}>
       {children}
     </button>
   );

@@ -7,7 +7,7 @@ export function Writing() {
     <section id="writing" className="py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader
-          label="Writing"
+          source="src/components/sections/Writing.tsx"
           title="Recent articles."
           subtitle="Notes from the workbench — patterns, design, and engineering rituals."
         />

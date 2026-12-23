@@ -10,6 +10,8 @@ const ChatBot = dynamic(() => import("./ChatBot").then((m) => m.ChatBot), { ssr:
 const ThemeCustomizer = dynamic(() => import("./ThemeCustomizer").then((m) => m.ThemeCustomizer), { ssr: false });
 const CommandPalette = dynamic(() => import("./CommandPalette").then((m) => m.CommandPalette), { ssr: false });
 const BackToTop = dynamic(() => import("./BackToTop").then((m) => m.BackToTop), { ssr: false });
+const Inspector = dynamic(() => import("./Inspector").then((m) => m.Inspector), { ssr: false });
+const CursorRing = dynamic(() => import("./CursorRing").then((m) => m.CursorRing), { ssr: false });
 
 export function DeferredWidgets() {
   const [ready, setReady] = useState(false);
@@ -69,6 +71,8 @@ export function DeferredWidgets() {
       <BackToTop />
       <ThemeCustomizer />
       <ChatBot />
+      <Inspector />
+      <CursorRing />
     </>
   );
 }

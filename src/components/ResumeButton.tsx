@@ -75,7 +75,7 @@ export function ResumeButton() {
 
   return (
     <>
-      <button
+      <button data-source="src/components/ResumeButton.tsx"
         type="button"
         onClick={handleClick}
         className="flex h-12 items-center gap-2 rounded-lg border border-line bg-panel px-6 text-[15px] font-medium text-ink transition-colors hover:border-ink"

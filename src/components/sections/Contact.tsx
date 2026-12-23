@@ -7,8 +7,10 @@ import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 import { IconBadge } from "../ui/IconBadge";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "../ui/BrandIcons";
-import { site, testimonials } from "@/lib/data";
+import { site } from "@/lib/data";
 import { sendMessage } from "@/lib/sendMessage";
+
+const SOURCE = "src/components/sections/Contact.tsx";
 
 const channels = [
   { label: "Email", value: site.email, href: `mailto:${site.email}`, icon: "mail" },
@@ -114,10 +116,9 @@ export function Contact() {
   };
 
   return (
-    <Section id="contact">
+    <Section id="contact" source={SOURCE}>
       <SectionHeader
-        index={testimonials.length ? "07" : "06"}
-        label="Contact"
+        source={SOURCE}
         title="Hiring a frontend developer?"
         subtitle="I'm open to frontend roles and freelance work. Book a quick call or drop a message — I usually reply within a day."
       />

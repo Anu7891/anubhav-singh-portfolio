@@ -12,11 +12,13 @@ export const site = {
   shortLocation: "Surat, India",
   github: "https://github.com/Anu7891",
   githubHandle: "@Anu7891",
+  // This site's own code. Powers the source links and Inspect mode.
+  repo: "https://github.com/Anu7891/anubhav-singh-porfolio",
   linkedin: "https://www.linkedin.com/in/anubhav-singh-50a197191",
   linkedinHandle: "/in/anubhav-singh-50a197191",
   resumeUrl: "/resume.pdf",
   // Flip to true to show the "Side builds" section (and its mentions) again.
-  showSideBuilds: false,
+  showSideBuilds: true,
   // Paste your Calendly / Cal.com link here (e.g. "https://calendly.com/you/30min").
   // Empty = the "Book a call" button opens a pre-filled email instead.
   bookingUrl: "",
@@ -53,7 +55,6 @@ export const achievements = [
   "Built reusable page-builder sections so marketing teams change live pages without a code release, covered by Jest + React Testing Library tests.",
   "Integrated payments (Stripe, Razorpay, Spreedly, Apple Pay, Google Pay) and instant search (Algolia, Typesense) into production storefronts.",
   "Reviewed and merged team pull requests on Bitbucket, following a dev-first QA flow before production releases.",
-  "Shipped 200+ commits across 16+ Jira tickets in 8 weeks on TrulyFree by working AI-first, and built page-builder sections that let marketing change live pages without a code release.",
   "Delivered features ~50% faster by working AI-first with Claude Code, Cursor Agent, Grok bot and a Slack-based coding agent that edits the codebase and raises PRs.",
 ];
 
@@ -67,7 +68,7 @@ export const experience = [
     location: "Surat · On-site",
     // **text** is shown in bold so the key skills and numbers stand out when skimming.
     points: [
-      "Cut landing-page load time by **~80% (5s → 1s)**, measured with **Lighthouse and Core Web Vitals**, using **Next.js SSR, SSG, ISR**, code splitting, lazy loading and HTTP caching.",
+      "Cut Qykly's landing-page LCP by **~80% (5s → 1s in Lighthouse)** by moving a Puck-built page to **Next.js static generation and ISR**, so it is served from cache and still editable without a release.",
       "Delivered **6 production commerce storefronts** (e-commerce, social + live commerce, B2B gifting) — PLP, PDP, cart and checkout — as **responsive, mobile-first, cross-browser UIs** in **React, Next.js and TypeScript**.",
       "Cut page-launch time **from days to hours** by architecting a **reusable component library and page-builder** that lets marketing launch live pages without a code release.",
       "Owned key workflows **end to end** — TrulyFree's social feed, shoppable videos, SEO-ready listing pages and affiliate portal, and Qykly's product-customization and hamper-building flows.",
@@ -75,6 +76,19 @@ export const experience = [
       "Kept quality high with **Jest and React Testing Library** unit tests, **code reviews** and **Sentry** monitoring; worked **AI-first** (Claude Code, Cursor) with every AI change reviewed, and **mentored a junior developer**.",
     ],
     tech: ["React.js", "Next.js", "TypeScript", "Core Web Vitals", "SSR / SSG / ISR", "Redux Toolkit", "REST / GraphQL", "Jest + RTL", "Tailwind CSS", "Stripe", "Algolia", "LiveKit"],
+  },
+  {
+    company: "Family business and full-stack course",
+    short: "JS",
+    kind: "Career change",
+    role: "Moved from mechanical engineering to web development",
+    period: "Sep 2020 — Nov 2022",
+    location: "Surat, Gujarat",
+    points: [
+      "Taught myself **JavaScript and React** while working in the family business during COVID-19.",
+      "Completed the **upGrad Full Stack Web Development** certification in November 2022.",
+    ],
+    tech: [],
   },
   {
     company: "MGITER, Navsari",
@@ -86,7 +100,7 @@ export const experience = [
     points: [
       "Mahatma Gandhi Institute of Technical Education and Research Center — CGPA 8.69 / 10.",
     ],
-    tech: ["Fundamentals", "JavaScript", "Problem solving"],
+    tech: [],
   },
 ];
 
@@ -107,7 +121,7 @@ export const skillHighlights = {
 /* The skills hiring managers scan for first — each with one line of proof. */
 export const topSkills = [
   { icon: "code", title: "React & Next.js", proof: "4+ years · App & Pages Router · 6 production storefronts" },
-  { icon: "rocket", title: "Web performance", proof: "~80% faster landing pages (5s → 1s) · Core Web Vitals, Lighthouse" },
+  { icon: "rocket", title: "Web performance", proof: "Qykly landing page LCP cut from 5s to 1s with SSG and ISR, measured in Lighthouse" },
   { icon: "data", title: "TypeScript", proof: "Type-safe components, forms (Zod) and API layers across platforms" },
   { icon: "paint", title: "UI architecture", proof: "Reusable component library + page-builder — page launches in hours, not days" },
   { icon: "server", title: "SEO & rendering", proof: "SSR, SSG, ISR, structured data and sitemaps for ranking product pages" },
@@ -151,6 +165,8 @@ export type ProjectOverview = {
   highlights: string[];
   features: { title: string; body: string }[];
   stack: string[];
+  /** One engineering problem told in full: what was wrong, what changed, why, and the result. */
+  deepDive?: { title: string; before: string; after: string; metric: string; steps: { title: string; body: string }[] };
 };
 
 export type Project = {
@@ -211,12 +227,14 @@ const projectList: Project[] = [
   },
   {
     name: "Qykly",
-    url: "https://staging.qykly.com/en",
+    url: "https://qykly.com/en/hamper",
+    live: true,
     category: "B2B commerce",
     kind: "corporate gifting SaaS",
     description:
       "A B2B corporate-gifting storefront on the Qykly platform. Businesses browse a curated catalog, build their own premium gift hampers and customize products, then check out with GST-ready billing and delivery or pickup. A Puck-driven homepage, PLP, PDP, hamper and product-customization flows and checkout, plus a React admin with pricing and customization modules. Next.js App Router with Redux Toolkit, a Puck page builder, Typesense instant search, i18next localization and a custom type-safe form system.",
     impact: [
+      "Cut landing-page LCP from 5s to 1s by moving a Puck-built page to SSG and ISR.",
       "Built the build-your-own-hamper flow and product customization for corporate gifts.",
       "Delivered the Puck homepage, PLP, PDP and GST-ready checkout end-to-end.",
       "Added 3 self-serve admin modules so the business manages pricing without a developer.",
@@ -236,6 +254,17 @@ const projectList: Project[] = [
       role: "Frontend Developer · 3-person frontend team",
       timeline: "2024–2025 · 3Embed (Qykly)",
       platform: "Qykly B2B SaaS",
+      deepDive: {
+        title: "How the landing page went from 5s to 1s",
+        before: "5s",
+        after: "1s",
+        metric: "Largest Contentful Paint, measured in Lighthouse",
+        steps: [
+          { title: "Problem", body: "The landing page is built in Puck, so its layout is stored as data that the team edits, not as fixed code. In Lighthouse, the main content took 5 seconds to appear." },
+          { title: "Change", body: "I moved the page to static generation with ISR. Next.js now prepares the page ahead of time and serves it from cache, instead of rendering it again for every visitor." },
+          { title: "Trade-off", body: "A fully static page would need a new deploy for every edit, which defeats the point of a page builder. With ISR an edit can take a moment to appear, but the team still publishes without a release." },
+        ],
+      },
       highlights: [
         "Puck-driven homepage — reusable blocks the team edits visually, no code changes.",
         "Build-your-own-hamper flow — a step-by-step builder for custom corporate gifts.",
@@ -272,7 +301,6 @@ const projectList: Project[] = [
       { label: "social", src: "/projects/ideal-social.webp" },
       { label: "live", src: "/projects/ideal-live.webp" },
       { label: "product", src: "/projects/ideal-product.webp" },
-      { label: "profile", src: "/projects/ideal-profile.webp" },
     ],
     tint: "violet",
     overview: {
@@ -350,9 +378,9 @@ export const projects: Project[] = projectOrder
 
 export const stats = [
   { value: 4, suffix: "+", label: "Years experience" },
-  { value: 6, suffix: "+", label: "Projects shipped" },
-  { value: 10, suffix: "+", label: "Integrations shipped" },
   { value: 6, suffix: "", label: "Production storefronts" },
+  { value: 80, suffix: "%", label: "Faster landing page" },
+  { value: 10, suffix: "+", label: "Integrations shipped" },
 ];
 
 // No fabricated testimonials or articles — add real ones here when you have them,
@@ -389,7 +417,7 @@ export type SideBuild = {
   image?: string;
 };
 
-export const sideBuilds: SideBuild[] = [
+const allSideBuilds: SideBuild[] = [
   {
     name: "Invoice App",
     status: "Live",
@@ -437,3 +465,6 @@ export const sideBuilds: SideBuild[] = [
     preview: "kanban",
   },
 ];
+
+// Only finished builds are shown. Set a build's status to "Live" and it appears on the site.
+export const sideBuilds = allSideBuilds.filter((b) => b.status === "Live");

@@ -5,6 +5,8 @@ import { Section } from "../ui/Section";
 import { IconBadge } from "../ui/IconBadge";
 import { about } from "@/lib/data";
 
+const SOURCE = "src/components/sections/About.tsx";
+
 const icons: Record<string, ReactNode> = {
   gauge: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} width={18} height={18} aria-hidden="true">
@@ -32,10 +34,10 @@ const icons: Record<string, ReactNode> = {
 
 export function About() {
   return (
-    <Section id="about">
+    <Section id="about" source={SOURCE}>
       <div className="grid items-start gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <Reveal>
-          <SectionHeader index="01" label="About" title={`${about.headline[0]} ${about.headline[1]}`} />
+          <SectionHeader source={SOURCE} title={`${about.headline[0]} ${about.headline[1]}`} />
           <div className="mt-6 space-y-4 text-base leading-relaxed text-muted md:text-lg">
             {about.intro.map((para) => (
               <p key={para.slice(0, 24)}>{para}</p>

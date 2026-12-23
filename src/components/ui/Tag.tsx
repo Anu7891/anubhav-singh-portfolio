@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
  */
 export function Tag({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <li className={`rounded-md border border-line bg-panel-strong px-3 py-1 font-mono text-xs text-muted ${className}`}>
+    <li data-source="src/components/ui/Tag.tsx" className={`rounded-md border border-line bg-panel-strong px-3 py-1 font-mono text-xs text-muted ${className}`}>
       {children}
     </li>
   );

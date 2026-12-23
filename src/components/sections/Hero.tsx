@@ -1,6 +1,7 @@
 import { site } from "@/lib/data";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "../ui/BrandIcons";
 import { ResumeButton } from "../ResumeButton";
+import { PageSpeed } from "../PageSpeed";
 
 const socials = [
   { href: site.github, label: "GitHub", Icon: GitHubIcon },
@@ -9,7 +10,7 @@ const socials = [
 
 // Proof first: the numbers a hiring manager should see before scrolling.
 const facts = [
-  { k: "Page load", v: "5s → 1s", note: "~80% faster landing page" },
+  { k: "Page load", v: "5s → 1s", note: "Qykly landing page, LCP in Lighthouse" },
   { k: "Shipped", v: "6 storefronts", note: "Production, real customers" },
   { k: "Page launches", v: "Days → hours", note: "Reusable page-builder" },
   { k: "Stack", v: "React · Next.js · TS", note: "4+ years" },
@@ -17,9 +18,9 @@ const facts = [
 
 export function Hero() {
   return (
-    <section className="relative pb-16 pt-32 md:pt-40" aria-label="Introduction">
+    <section data-source="src/components/sections/Hero.tsx" className="relative pb-16 pt-32 md:pt-40" aria-label="Introduction">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <p className="animate-rise flex items-center gap-2.5 font-mono text-xs tracking-[0.12em] text-muted uppercase">
+        <p className="animate-rise flex items-center gap-2.5 text-sm text-muted">
           <span className="relative flex size-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
             <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
@@ -73,13 +74,14 @@ export function Hero() {
           <dl className="animate-rise grid content-start gap-0 self-end [--rise-delay:300ms]">
             {facts.map((f) => (
               <div key={f.k} className="flex items-baseline justify-between gap-6 border-b border-line py-4 first:border-t">
-                <dt className="font-mono text-xs tracking-[0.12em] text-muted uppercase">{f.k}</dt>
+                <dt className="text-sm text-muted">{f.k}</dt>
                 <dd className="text-right">
-                  <span className="block text-xl font-semibold tracking-tight text-ink">{f.v}</span>
+                  <span className="block font-mono text-xl font-medium tracking-tight text-ink">{f.v}</span>
                   <span className="block text-xs text-muted">{f.note}</span>
                 </dd>
               </div>
             ))}
+            <PageSpeed />
           </dl>
         </div>
       </div>

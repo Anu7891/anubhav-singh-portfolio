@@ -13,7 +13,7 @@ commerce platforms in React and Next.js. It includes case studies of live projec
 | Project | What it is | What I built |
 | --- | --- | --- |
 | [TrulyFree](https://www.trulyfree.com/) | Live US marketplace + Sherpa affiliate portal | Social feed (shoppable video reels), page-builder home sections, SEO listing pages with Algolia, partner-portal campaigns and deals |
-| Qykly | B2B corporate-gifting SaaS | Hamper builder, product customization, GST-ready checkout, 3 self-serve admin modules |
+| [Qykly](https://qykly.com/en/hamper) | B2B corporate-gifting SaaS | Hamper builder, product customization, GST-ready checkout, 3 self-serve admin modules |
 | [Ideal](https://idealonline.app/) | US social + live-commerce marketplace | Social module (feed, stories, profiles), LiveKit live selling, first Stripe checkout |
 
 Open any project on the site for the full case study: role, timeline, highlights, features, stack and screenshots.
@@ -23,6 +23,8 @@ Open any project on the site for the full case study: role, timeline, highlights
 - **Project case studies:** each card shows what I built at a glance, plus a "Live in production" badge for live sites. A macOS-style window holds the full overview and a screenshot gallery.
 - **AI assistant:** a Groq-powered chatbot that answers questions about my experience. It falls back to rule-based answers when no API key is set.
 - **Résumé modal:** the Hero *Resume* button opens an in-page PDF preview with download and open-in-new-tab.
+- **Inspect mode:** hover any part of the page to see the React component that drew it, and click to open its source on GitHub.
+- **Live page speed:** the Hero shows this page's own LCP, measured in the visitor's browser.
 - **⌘K / Ctrl+K command palette:** jump to sections, copy my email, open links.
 - **Theme:** dark/light toggle and an accent-colour customizer, both saved in the browser.
 - **Polish:** experience timeline, count-up stats, animated skill groups, scroll progress and back-to-top.

@@ -9,6 +9,8 @@ import { Button } from "../ui/Button";
 import { Tag } from "../ui/Tag";
 import { projects, shotAlt, type Project } from "@/lib/data";
 
+const SOURCE = "src/components/sections/Projects.tsx";
+
 const tintA: Record<Project["tint"], string> = {
   indigo: "rgba(99,102,241,.2)",
   cyan: "rgba(34,211,238,.22)",
@@ -46,7 +48,7 @@ function ExpandIcon() {
 
 function Visual({ p, onOpen }: { p: Project; onOpen: (src: string, label: string) => void }) {
   return (
-    <div className="proj-visual" style={{ "--tint-a": tintA[p.tint], "--tint-b": tintB[p.tint] } as CSSProperties}>
+    <div className="proj-visual h-full" style={{ "--tint-a": tintA[p.tint], "--tint-b": tintB[p.tint] } as CSSProperties}>
       <div className="browser-frame">
         <div className="browser-bar">
           <span className="browser-dot" style={{ background: "#ff5f57" }} />
@@ -211,6 +213,31 @@ function Slider({ slides, alt, onOpen }: { slides: Slide[]; alt: string; onOpen:
   );
 }
 
+/** Before/after load times as bars drawn to scale. */
+function LoadBars({ before, after, metric }: { before: string; after: string; metric: string }) {
+  const max = parseFloat(before);
+  const rows = [
+    { label: "Before", value: before, bar: "bg-ink/20" },
+    { label: "After", value: after, bar: "bg-indigo" },
+  ];
+  return (
+    <div className="mt-5">
+      <dl className="grid gap-2">
+        {rows.map((r) => (
+          <div key={r.label} className="grid grid-cols-[3.5rem_1fr_2rem] items-center gap-3 text-sm">
+            <dt className="text-muted">{r.label}</dt>
+            <dd className="contents">
+              <span className={`h-3 rounded-sm ${r.bar}`} style={{ width: `${(parseFloat(r.value) / max) * 100}%` }} aria-hidden="true" />
+              <span className="font-mono font-medium text-ink">{r.value}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-xs text-muted">{metric}</p>
+    </div>
+  );
+}
+
 function ProjectModal({ p, onClose, onOpenImage }: { p: Project; onClose: () => void; onOpenImage: (src: string, label: string) => void }) {
   const o = p.overview!;
   const winRef = useRef<HTMLDivElement>(null);
@@ -286,6 +313,21 @@ function ProjectModal({ p, onClose, onOpenImage }: { p: Project; onClose: () => 
                 </div>
               ))}
             </dl>
+
+            {o.deepDive ? (
+              <section className="mt-9 border-t border-ink/80 pt-6" aria-label={o.deepDive.title}>
+                <h4 className="text-xl font-semibold tracking-tight text-title md:text-2xl">{o.deepDive.title}</h4>
+                <LoadBars before={o.deepDive.before} after={o.deepDive.after} metric={o.deepDive.metric} />
+                <dl className="mt-6 grid gap-5">
+                  {o.deepDive.steps.map((s) => (
+                    <div key={s.title} className="grid gap-x-6 gap-y-1 sm:grid-cols-[6rem_1fr]">
+                      <dt className="font-semibold text-ink">{s.title}</dt>
+                      <dd className="leading-relaxed text-muted">{s.body}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ) : null}
 
             {/* Highlights */}
             <h4 className="mt-9 text-sm font-semibold tracking-[0.16em] text-muted uppercase">Highlights</h4>
@@ -374,10 +416,9 @@ export function Projects() {
   }, [active, zoom]);
 
   return (
-    <Section id="projects">
+    <Section id="projects" source={SOURCE}>
       <SectionHeader
-        index="03"
-        label="Selected work"
+        source={SOURCE}
         title="Projects I've worked on."
         subtitle="Production commerce platforms I've built at 3Embed — a live US marketplace, B2B gifting and social + live commerce. Open any project for the full case study."
       />
