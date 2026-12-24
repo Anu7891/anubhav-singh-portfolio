@@ -34,7 +34,11 @@ function WidgetHost() {
   useEffect(() => setStatusSlot(document.getElementById("nav-status")), []);
   const onCloseScheduler = useCallback(() => dispatch(closeScheduler()), [dispatch]);
 
-  useEffect(() => startTilt(), []);
+  // The page has settled by the time this loads, so the 3D parts can start moving.
+  useEffect(() => {
+    document.documentElement.classList.add("motion-on");
+    return startTilt();
+  }, []);
 
   // Have the phone menu ready before it is tapped.
   useEffect(() => void import("./MobileMenu"), []);
