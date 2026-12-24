@@ -72,7 +72,7 @@ export function Skills() {
         {topSkills.map((t, i) => (
           <li key={t.title}>
             <Reveal delay={i * 70} className="h-full">
-              <div data-tilt="8" className="group relative h-full overflow-hidden rounded-3xl border border-indigo/25 bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-indigo/50 hover:shadow-xl hover:shadow-indigo/5">
+              <div className="group relative h-full overflow-hidden rounded-3xl border border-indigo/25 bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-indigo/50 hover:shadow-xl hover:shadow-indigo/5">
                 <div className="relative flex items-center gap-3">
                   <IconBadge className="size-10 rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
                     {icons[t.icon]}
@@ -93,7 +93,7 @@ export function Skills() {
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {skillCategories.map((c, i) => (
           <Reveal key={c.title} delay={(i % 2) * 80}>
-            <div data-tilt="6" className="group h-full rounded-3xl border border-line bg-panel p-6 transition-colors hover:border-indigo/30">
+            <div className="group h-full rounded-3xl border border-line bg-panel p-6 transition-colors hover:border-indigo/30">
               <h3 className="mb-4 flex items-center gap-2.5 text-[15px] font-semibold text-ink">
                 <IconBadge className="size-8 rounded-lg shadow-sm transition-transform group-hover:scale-110">
                   {icons[c.icon]}

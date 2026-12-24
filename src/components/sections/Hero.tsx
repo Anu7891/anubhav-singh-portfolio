@@ -23,7 +23,7 @@ const roles = [site.role, "React Developer", "Next.js Developer", "TypeScript De
 
 export function Hero() {
   return (
-    <section data-source="src/components/sections/Hero.tsx" data-tilt-area className="relative pb-8 pt-28 md:pt-36" aria-label="Introduction">
+    <section data-source="src/components/sections/Hero.tsx" className="relative pb-8 pt-28 md:pt-36" aria-label="Introduction">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <p className="animate-rise flex items-center gap-2.5 text-sm text-muted">
           <span className="relative flex size-2">

@@ -72,8 +72,6 @@
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 /* Never allow sideways scroll on mobile, whatever a stray wide element does. */
 html, body { overflow-x: hidden; max-width: 100%; }
-/* clip, not hidden: hidden would make body a scroll box of its own, and scroll-driven animations would follow that. */
-body { overflow-x: clip; }
 
 body {
   background-color: var(--bg);
@@ -565,97 +563,29 @@ html[data-inspecting] .cursor-layer { display: none; }
 .hero-role { white-space: nowrap; font-size: 1.5rem; font-size: min(1.875rem, 8cqw); line-height: 1.4; height: 1.4em; }
 .hero-name { white-space: nowrap; font-size: min(6rem, 11vw); font-size: min(6rem, 14cqw); }
 
-.hero-photo { --size: 216px; --chip: 34px; --tilt: 70deg; width: var(--size); height: var(--size); margin-inline: auto; perspective: 760px; }
-@media (min-width: 1024px) { .hero-photo { --size: 330px; --chip: 46px; } }
-
-/* ---- 3D ----
-   CSS transforms only. --rx/--ry/--mx/--my come from lib/tilt.ts, on devices with a mouse. */
-.hero-scene {
-  position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
-}
-.hero-scene.is-tilting { transition-duration: 0.2s; }
-.hero-photo-img {
-  position: absolute; inset: 0; margin: auto; width: 68%; height: 68%; border-radius: 50%; object-fit: cover;
-  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px color-mix(in srgb, var(--accent) 60%, transparent), 0 22px 50px -14px color-mix(in srgb, var(--accent) 55%, transparent);
-}
-/* The ring lies almost flat and sits a little low, so the icons pass behind the head and in front of the chest.
-   Every icon undoes the ring's turn and tilt, so it always faces you upright. */
-.hero-orbit {
-  position: absolute; inset: 0; top: 17%; transform-style: preserve-3d;
-  transform: rotateX(var(--tilt));
-}
-.hero-orbit::before {
+.hero-photo { --size: 216px; --chip: 34px; position: relative; width: var(--size); height: var(--size); margin-inline: auto; }
+.hero-photo::before {
   content: ""; position: absolute; inset: calc(var(--chip) / 2);
-  border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 50%;
 }
+.hero-photo-img {
+  position: absolute; inset: 0; margin: auto; width: 63%; height: 63%; border-radius: 50%; object-fit: cover;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px color-mix(in srgb, var(--accent) 60%, transparent), 0 14px 40px -12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.hero-orbit { position: absolute; inset: 0; animation: spin-slow 40s linear infinite; }
 .hero-orbit li {
   position: absolute; left: 50%; top: 50%; width: var(--chip); height: var(--chip); margin: calc(var(--chip) / -2);
-  transform-style: preserve-3d;
   transform: rotate(var(--a)) translateY(calc((var(--size) - var(--chip)) / -2)) rotate(calc(-1 * var(--a)));
 }
 .hero-orbit li > span {
   display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
-  background: var(--bg); border: 1px solid var(--line); box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.3);
-  transform: rotateX(calc(-1 * var(--tilt)));
-}
-/* Starting positions, the same as the first frame below. The ring only starts turning once the page has
-   settled (Widgets.tsx adds .motion-on), so it costs nothing while loading. */
-.hero-orbit li:first-child > span { opacity: 0.45; }
-.hero-orbit li:nth-child(2) > span, .hero-orbit li:last-child > span { opacity: 0.65; }
-@media (prefers-reduced-motion: no-preference) {
-  .motion-on .hero-orbit { animation: ring-spin 32s linear infinite; }
-  .motion-on .hero-orbit li > span {
-    animation: ring-face 32s linear infinite, ring-depth 32s ease-in-out infinite;
-    animation-delay: 0s, calc(var(--turn) * -32s); /* each icon starts at its own place on the ring */
-  }
+  background: var(--bg); border: 1px solid var(--line); box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.25);
+  animation: spin-slow 40s linear infinite reverse; /* cancels the orbit, so icons stay upright */
 }
 .hero-orbit svg { width: 56%; height: 56%; }
 .hero-photo:hover .hero-orbit, .hero-photo:hover .hero-orbit li > span { animation-play-state: paused; }
-@keyframes ring-spin { from { transform: rotateX(var(--tilt)) rotateZ(0deg); } to { transform: rotateX(var(--tilt)) rotateZ(360deg); } }
-@keyframes ring-face { from { transform: rotateZ(0deg) rotateX(calc(-1 * var(--tilt))); } to { transform: rotateZ(-360deg) rotateX(calc(-1 * var(--tilt))); } }
-@keyframes ring-depth { 0%, 100% { opacity: 0.45; } 30%, 70% { opacity: 1; } }
-
-/* Cards turn toward the mouse, with a soft light that follows it. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-tilt]:not(.hero-scene) {
-    position: relative;
-    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform 0.6s cubic-bezier(0.2, 1.4, 0.4, 1), translate 0.3s, border-color 0.3s, box-shadow 0.3s;
-  }
-  [data-tilt].is-tilting:not(.hero-scene) { transition-duration: 0.15s, 0.3s, 0.3s, 0.3s; }
-  [data-tilt]:not(.hero-scene)::after {
-    content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%);
-  }
-  [data-tilt].is-tilting:not(.hero-scene)::after { opacity: 1; }
-}
-
-/* Sections come up from slightly further away. Tied to scrolling where the browser can do that;
-   elsewhere the fade-in blocks (.reveal) do it. The text is never hidden by this. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .lazy-section > div {
-      transform-origin: 50% 0; animation: section-in linear both;
-      animation-timeline: view(); animation-range: entry 0px entry 340px;
-    }
-  }
-  @supports not (animation-timeline: view()) {
-    .reveal:not(.is-visible) { transform: perspective(1000px) translate3d(0, 28px, -70px) rotateX(7deg); }
-  }
-}
-@keyframes section-in { from { transform: perspective(1200px) translate3d(0, 36px, -90px) rotateX(5deg); } to { transform: none; } }
-
-/* Everything 3D is off: a flat, still circle of icons. */
-@media (prefers-reduced-motion: reduce) {
-  .hero-photo { --tilt: 0deg; }
-  .hero-photo-img { width: 63%; height: 63%; }
-  .hero-orbit { top: 0; }
-  .hero-photo .hero-orbit li > span { opacity: 1; }
-  .hero-scene { transition: none; }
-}
-/* Without JavaScript nothing would mark these as seen, so show them straight away. */
-@media (scripting: none) { .reveal { opacity: 1; transform: none; } }
+@media (min-width: 1024px) { .hero-photo { --size: 330px; --chip: 46px; } }
+@media (prefers-reduced-motion: reduce) { .hero-orbit, .hero-orbit li > span { animation: none; } }
 
 /* ---- Status group in the nav bar (see StatusPill.tsx) ----
    The bar is exactly as wide as the page content. When it gets tight the date goes first,

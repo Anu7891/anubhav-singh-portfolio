@@ -9,7 +9,6 @@ import { CursorRing } from "./CursorRing";
 import { StatusPill } from "./StatusPill";
 import { useAppDispatch, useAppSelector, useAppStore } from "@/lib/store/hooks";
 import { closeScheduler, openScheduler, setInspecting, togglePalette } from "@/lib/store/uiSlice";
-import { startTilt } from "@/lib/tilt";
 import { setUIHandler } from "@/lib/uiBus";
 
 const ChatBot = dynamic(() => import("./ChatBot").then((m) => m.ChatBot), { ssr: false });
@@ -33,12 +32,6 @@ function WidgetHost() {
   const [statusSlot, setStatusSlot] = useState<HTMLElement | null>(null);
   useEffect(() => setStatusSlot(document.getElementById("nav-status")), []);
   const onCloseScheduler = useCallback(() => dispatch(closeScheduler()), [dispatch]);
-
-  // The page has settled by the time this loads, so the 3D parts can start moving.
-  useEffect(() => {
-    document.documentElement.classList.add("motion-on");
-    return startTilt();
-  }, []);
 
   // Have the phone menu ready before it is tapped.
   useEffect(() => void import("./MobileMenu"), []);
