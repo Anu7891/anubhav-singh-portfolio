@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { navLinks, site } from "@/lib/site";
+import { scrollToSection } from "@/lib/scrollToSection";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
 import { closePalette, setInspecting } from "@/lib/store/uiSlice";
 
@@ -18,7 +19,7 @@ export function CommandPalette() {
     ...navLinks.map((l) => ({
       label: `Go to ${l.label}`,
       hint: "Section",
-      run: () => document.querySelector(l.href)?.scrollIntoView({ behavior: "smooth" }),
+      run: () => scrollToSection(l.href.slice(1)),
     })),
     {
       label: "Copy email address",

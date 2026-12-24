@@ -30,6 +30,9 @@ function WidgetHost() {
   const { paletteOpen, schedulerOpen, inspecting } = useAppSelector((s) => s.ui);
   const onCloseScheduler = useCallback(() => dispatch(closeScheduler()), [dispatch]);
 
+  // Have the phone menu ready before it is tapped.
+  useEffect(() => void import("./MobileMenu"), []);
+
   // Requests from plain data-ui buttons elsewhere on the page.
   useEffect(() => {
     setUIHandler((action) => {

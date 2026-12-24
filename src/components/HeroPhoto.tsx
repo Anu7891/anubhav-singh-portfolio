@@ -15,6 +15,7 @@ export function HeroPhoto() {
         alt={`Portrait of ${site.name}`}
         width={414}
         height={414}
+        widths={[256, 384, 640]}
         sizes="(max-width: 1023px) 136px, 208px"
         loading="eager"
         className="hero-photo-img"
