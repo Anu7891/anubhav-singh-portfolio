@@ -6,8 +6,8 @@ import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
 import { togglePalette } from "@/lib/store/uiSlice";
 
 // Floating extras (chat, colour picker, ⌘K palette, back-to-top) aren't needed for
-// the first paint. They load once the browser is idle, on the first tap, or as soon
-// as something opens them through the Redux store — keeping initial JS small.
+// the first paint. They load on the first mouse move, tap, scroll or key press, after a
+// few seconds, or as soon as something opens them through the Redux store — keeping initial JS small.
 const ChatBot = dynamic(() => import("./ChatBot").then((m) => m.ChatBot), { ssr: false });
 const ThemeCustomizer = dynamic(() => import("./ThemeCustomizer").then((m) => m.ThemeCustomizer), { ssr: false });
 const CommandPalette = dynamic(() => import("./CommandPalette").then((m) => m.CommandPalette), { ssr: false });
@@ -36,17 +36,14 @@ export function DeferredWidgets() {
 
   useEffect(() => {
     if (ready) return;
+    // The first sign of a real visitor loads them; otherwise they wait until the page has settled.
     const load = () => setIdle(true);
-    const w = window as Window & {
-      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    const id = w.requestIdleCallback ? w.requestIdleCallback(load, { timeout: 3000 }) : window.setTimeout(load, 1500);
-    addEventListener("pointerdown", load, { once: true, passive: true });
+    const events = ["pointermove", "pointerdown", "keydown", "scroll"] as const;
+    events.forEach((e) => addEventListener(e, load, { once: true, passive: true }));
+    const timer = setTimeout(load, 3500);
     return () => {
-      if (w.cancelIdleCallback) w.cancelIdleCallback(id);
-      else clearTimeout(id);
-      removeEventListener("pointerdown", load);
+      events.forEach((e) => removeEventListener(e, load));
+      clearTimeout(timer);
     };
   }, [ready]);
 

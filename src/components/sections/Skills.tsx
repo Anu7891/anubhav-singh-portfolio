@@ -89,24 +89,34 @@ export function Skills() {
         <TechMarquee />
       </Reveal>
 
-      <Reveal className="mt-10">
-        <dl className="border-t border-line">
-          {skillCategories.map((c) => (
-            <div key={c.title} className="grid gap-x-8 gap-y-2 border-b border-line py-5 md:grid-cols-[14rem_1fr]">
-              <dt className="text-[15px] font-semibold text-ink">{c.title}</dt>
-              <dd>
-                <ul className="flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[13px] leading-relaxed">
-                  {c.pills.map((p) => (
-                    <li key={p} className={keySkills.has(p) ? "font-medium text-ink" : "text-muted"}>
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
+        {skillCategories.map((c, i) => (
+          <Reveal key={c.title} delay={(i % 2) * 80}>
+            <div className="group h-full rounded-3xl border border-line bg-panel p-6 transition-colors hover:border-indigo/30">
+              <h3 className="mb-4 flex items-center gap-2.5 text-[15px] font-semibold text-ink">
+                <IconBadge className="size-8 rounded-lg shadow-sm transition-transform group-hover:scale-110">
+                  {icons[c.icon]}
+                </IconBadge>
+                {c.title}
+              </h3>
+              <ul className="flex flex-wrap gap-2">
+                {c.pills.map((p) => (
+                  <li
+                    key={p}
+                    className={
+                      keySkills.has(p)
+                        ? "rounded-lg border border-indigo/40 bg-indigo/10 px-3 py-1.5 text-[13px] font-semibold text-indigo"
+                        : "rounded-lg border border-line bg-panel-strong px-3 py-1.5 text-[13px] text-muted"
+                    }
+                  >
+                    {p}
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
-        </dl>
-      </Reveal>
+          </Reveal>
+        ))}
+      </div>
     </Section>
   );
 }
