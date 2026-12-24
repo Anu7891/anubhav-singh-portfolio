@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { navLinks, site } from "@/lib/data";
 
 export function Nav() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
   const inspecting = useAppSelector((s) => s.ui.inspecting);
@@ -37,7 +37,7 @@ export function Nav() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const saved = (localStorage.getItem("theme") as "dark" | "light") || "dark";
+    const saved = (localStorage.getItem("theme") as "dark" | "light") || "light";
     setTheme(saved);
     document.documentElement.dataset.theme = saved;
   }, []);

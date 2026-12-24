@@ -1,14 +1,38 @@
-import { Space_Grotesk } from "next/font/google";
-import { HomeV2 } from "@/components/v2/HomeV2";
-
-// New v2 design. The previous homepage is kept at /classic (src/app/classic/page.tsx).
-const grotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-v2",
-  display: "swap",
-});
+import { Nav } from "@/components/Nav";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { DeferredWidgets } from "@/components/DeferredWidgets";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
+import { Experience } from "@/components/sections/Experience";
+import { Skills } from "@/components/sections/Skills";
+import { Projects } from "@/components/sections/Projects";
+import { SideBuilds } from "@/components/sections/SideBuilds";
+import { Stats } from "@/components/sections/Stats";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { Contact } from "@/components/sections/Contact";
+import { site } from "@/lib/data";
 
 export default function Home() {
-  return <HomeV2 fontClass={grotesk.variable} />;
+  return (
+    <>
+      <ScrollProgress />
+      <Nav />
+      <main id="main" tabIndex={-1} className="outline-none">
+        {/* Hero → About → Work Experience → Projects → Side builds → Skills →
+            Achievements → Testimonials → Contact → Footer */}
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        {site.showSideBuilds && <SideBuilds />}
+        <Skills />
+        <Stats />
+        <Testimonials />
+        <Contact />
+      </main>
+      <Footer />
+      <DeferredWidgets />
+    </>
+  );
 }
