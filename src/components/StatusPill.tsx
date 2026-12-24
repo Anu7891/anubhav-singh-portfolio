@@ -78,7 +78,7 @@ export function StatusPill({ className = "" }: { className?: string }) {
       ) : null}
       <time dateTime={now.toISOString()} title="Your local time">
         {now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
-        <span className="status-date"> {now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span>
+        <span className="status-date"> · {now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span>
       </time>
     </div>
   );

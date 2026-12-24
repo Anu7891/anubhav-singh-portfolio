@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { StoreProvider } from "./StoreProvider";
 import { BackToTop } from "./BackToTop";
 import { CursorRing } from "./CursorRing";
@@ -28,6 +29,8 @@ function WidgetHost() {
   const dispatch = useAppDispatch();
   const store = useAppStore();
   const { paletteOpen, schedulerOpen, inspecting } = useAppSelector((s) => s.ui);
+  const [statusSlot, setStatusSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setStatusSlot(document.getElementById("nav-status")), []);
   const onCloseScheduler = useCallback(() => dispatch(closeScheduler()), [dispatch]);
 
   // Have the phone menu ready before it is tapped.
@@ -53,7 +56,7 @@ function WidgetHost() {
       {paletteOpen ? <CommandPalette /> : null}
       {inspecting ? <Inspector /> : null}
       {schedulerOpen ? <CallScheduler open onClose={onCloseScheduler} /> : null}
-      <StatusPill className="status-fixed" />
+      {statusSlot ? createPortal(<StatusPill />, statusSlot) : null}
       <BackToTop />
       <ThemeCustomizer />
       <ChatBot />

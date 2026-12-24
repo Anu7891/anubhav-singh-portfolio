@@ -16,7 +16,7 @@ export function MobileMenu({ activeId, onClose }: { activeId: string; onClose: (
       />
       <div
         id="mobile-menu"
-        className="mx-auto mt-2 max-w-5xl animate-fade-in rounded-3xl border border-line bg-bg/95 p-2 shadow-2xl backdrop-blur-xl lg:hidden"
+        className="mx-auto mt-2 max-w-[69rem] animate-fade-in rounded-3xl border border-line bg-bg/95 p-2 shadow-2xl backdrop-blur-xl lg:hidden"
       >
         <ul className="grid">
           {navLinks.map((link) => (
