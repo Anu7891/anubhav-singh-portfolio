@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hira Rush: Surat</title>
+<meta name="claude:search" content="Hira Rush, a 3D driving game on the real streets of Surat. Read a clue, find the landmark first and collect diamonds on the way. Blue, magenta and yellow kite colours over a low-poly city. Browser racing game, treasure hunt, map game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28 15 16 30 4 15z' fill='%23d4145a'/%3E%3Cpath d='M16 2v28M4 15h24' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-CBRWW0Ur.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bn3bCJZ3.css">
+</head>
+<body class="loading">
+<canvas id="view" aria-label="3D view of Surat"></canvas>
+
+<section id="loading">
+  <h1>Hira Rush <span lang="gu">હીરા રશ</span></h1>
+  <p id="loadText">Laying out the streets of Surat</p>
+  <div class="bar"><i id="loadBar"></i></div>
+</section>
+
+<section id="menu" hidden>
+  <header><h1>Hira Rush <span lang="gu">હીરા રશ</span></h1>
+  <p>One clue, one city. Be the first to reach the right place in Surat, and pick up diamonds on the way.</p></header>
+  <form id="form" autocomplete="off">
+    <label for="name">Your name</label>
+    <input id="name" maxlength="16" placeholder="Driver">
+    <fieldset id="cars"><legend>Your ride</legend>
+      <label><input type="radio" name="car" value="rickshaw" checked><span>Auto-rickshaw</span></label>
+      <label><input type="radio" name="car" value="hatch"><span>Hatchback</span></label>
+    </fieldset>
+    <button type="button" id="create" class="main online">Create a room</button>
+    <div class="join online"><input id="code" aria-label="Room code" maxlength="5" placeholder="Room code" autocapitalize="characters"><button type="submit" id="join">Join</button></div>
+    <button type="button" id="solo">Play solo</button>
+    <p id="menuNote" role="status"></p>
+  </form>
+</section>
+
+<section id="lobby" class="card" hidden>
+  <div id="codeBox"><span>Room code</span><strong id="roomCode"></strong><button id="copy">Copy invite link</button></div>
+  <ul id="lobbyList"></ul>
+  <button id="start" class="main">Start the game</button>
+  <p id="lobbyNote">Drive around while you wait.</p>
+</section>
+
+<section id="clue" hidden><div id="clueHead"><span id="roundNo"></span><b id="clock"></b></div><p id="clueText" aria-live="polite"></p><small id="clueNext"></small></section>
+<div id="arrow" hidden><svg viewBox="0 0 40 40"><path d="M20 3 34 35 20 27 6 35z"/></svg><span id="arrowDist"></span></div>
+<ol id="scores" hidden></ol>
+<div id="count" hidden aria-live="assertive"></div>
+<div id="toast" role="status"></div>
+
+<section id="result" class="card" hidden><p id="resultKind"></p><h2 id="resultTitle"></h2><p id="resultGu" lang="gu"></p><p id="resultFact"></p><ol id="resultList"></ol><button id="again" class="main" hidden>Play again</button></section>
+
+<div id="dash" hidden><canvas id="mini" width="360" height="360"></canvas><div id="road"></div><div id="speed"><b>0</b> km/h</div></div>
+<div id="tools">
+  <button id="mapBtn" title="Map (M)">Map</button><button id="setBtn" title="Settings">Settings</button><button id="leave" hidden>Leave</button>
+</div>
+<section id="settings" class="card" hidden>
+  <label>Time <select id="time"><option value="day">Afternoon</option><option value="sunset" selected>Sunset</option><option value="night">Night</option></select></label>
+  <label>Graphics <select id="gfx"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+  <label>Sound <select id="sound"><option value="on">On</option><option value="off">Off</option></select></label>
+</section>
+<section id="bigmap" hidden><canvas id="big"></canvas><button id="mapClose">Close map</button></section>
+<div id="keys" hidden><kbd>W A S D</kbd> drive <kbd>Space</kbd> slide <kbd>H</kbd> horn <kbd>M</kbd> map <kbd>R</kbd> back to road</div>
+<div id="touch" hidden><button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button><i></i><button data-k="honk" aria-label="Horn">Horn</button><button data-k="brake" aria-label="Brake">Brake</button><button data-k="gas" aria-label="Go">Go</button></div>
+<footer id="credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps Foundation</a></footer>
+</body>
+</html>
