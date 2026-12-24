@@ -113,7 +113,7 @@ export function SideBuilds() {
                       rel="noopener noreferrer"
                       className="btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold"
                     >
-                      Try live demo <ArrowIcon />
+                      {b.liveLabel ?? "Try live demo"} <ArrowIcon />
                     </a>
                   ) : (
                     <span
@@ -123,14 +123,16 @@ export function SideBuilds() {
                       Live demo coming soon
                     </span>
                   )}
-                  <a
-                    href={b.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-outline inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold"
-                  >
-                    View code <ArrowIcon />
-                  </a>
+                  {b.repo ? (
+                    <a
+                      href={b.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold"
+                    >
+                      View code <ArrowIcon />
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </article>

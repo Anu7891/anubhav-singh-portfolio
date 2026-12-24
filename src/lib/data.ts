@@ -380,13 +380,30 @@ export type SideBuild = {
   description: string;
   points: string[];
   stack: string[];
-  repo: string;
+  repo?: string;
   live?: string;
+  liveLabel?: string;
   preview: "image" | "kanban";
   image?: string;
 };
 
 const allSideBuilds: SideBuild[] = [
+  {
+    name: "Hira Rush: Surat",
+    status: "Live",
+    why: "A browser game set on the real streets of my city, Surat.",
+    description: "A 3D driving treasure hunt: read a clue, find the Surat landmark first and collect diamonds on the way.",
+    points: [
+      "Low-poly 3D city built from OpenStreetMap and Overture Maps data, with a live mini-map",
+      "Drive an auto-rickshaw or hatchback with keyboard or on-screen touch controls",
+      "Timed clue rounds, scoring, and sunset / night / day lighting with graphics settings",
+    ],
+    stack: ["Three.js", "WebGL", "Vite", "JavaScript", "OpenStreetMap"],
+    live: "/games/hira-rush/index.html",
+    liveLabel: "Play the game",
+    preview: "image",
+    image: "/projects/hira-rush.webp",
+  },
   {
     name: "Invoice App",
     status: "Live",
