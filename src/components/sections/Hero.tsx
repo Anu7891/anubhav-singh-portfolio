@@ -36,12 +36,8 @@ export function Hero() {
           <div className="lg:order-last">
             <HeroPhoto />
           </div>
-          <div className="min-w-0">
-            <h1 className="text-6xl font-semibold leading-[0.95] tracking-tight text-title sm:text-7xl md:text-8xl">
-              {site.firstName}
-              <br />
-              {site.lastName}
-            </h1>
+          <div className="hero-copy min-w-0">
+            <h1 className="hero-name font-semibold leading-[1.05] tracking-tight text-title">{site.name}</h1>
             <p className="mt-6 text-xl font-semibold whitespace-nowrap text-ink sm:text-2xl">
               I build <Typewriter phrases={builds} className="text-indigo" />
               <span className="sr-only">{builds.join(", ")}</span>

@@ -540,6 +540,10 @@ html[data-inspecting] .cursor-layer { display: none; }
 .inspect-bar kbd { opacity: 0.7; }
 
 /* ---- Hero photo with orbiting icons (see HeroPhoto.tsx) ---- */
+/* The name stays on one line: its size follows the width of its own column. */
+.hero-copy { container-type: inline-size; }
+.hero-name { white-space: nowrap; font-size: min(6rem, 11vw); font-size: min(6rem, 14cqw); }
+
 .hero-photo { --size: 216px; --chip: 34px; position: relative; width: var(--size); height: var(--size); margin-inline: auto; }
 .hero-photo::before {
   content: ""; position: absolute; inset: calc(var(--chip) / 2);
