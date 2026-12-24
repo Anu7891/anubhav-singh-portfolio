@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { site } from "@/lib/data";
 import "./globals.css";
+import "./skins.css";
 import { StoreProvider } from "@/components/StoreProvider";
 
 const plex = IBM_Plex_Sans({
@@ -85,11 +86,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${plex.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Set the theme and saved accent before paint — default light, no flash. */}
+        {/* Set the theme and saved accent before paint — default dark, no flash. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'light';var a=localStorage.getItem('accent'),b=localStorage.getItem('accent2');if(a&&b){d.style.setProperty('--accent',a);d.style.setProperty('--accent-2',b);}}catch(e){document.documentElement.dataset.theme='light';}})();",
+              "(function(){try{var d=document.documentElement;d.dataset.theme=localStorage.getItem('theme')||'dark';var a=localStorage.getItem('accent'),b=localStorage.getItem('accent2');if(a&&b){d.style.setProperty('--accent',a);d.style.setProperty('--accent-2',b);}}catch(e){document.documentElement.dataset.theme='dark';}})();",
           }}
         />
       </head>
