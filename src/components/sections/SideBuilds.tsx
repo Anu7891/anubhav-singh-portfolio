@@ -72,11 +72,12 @@ export function SideBuilds() {
   return (
     <Section id="builds" source={SOURCE}>
       <SectionHeader
-        source={SOURCE}
+        id="builds"
+        label="Side builds"
         title="Things I build after work."
         subtitle="Personal projects where I own everything — product, frontend, backend and deploy."
       />
-      <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
         {sideBuilds.map((b, i) => (
           <Reveal key={b.name} delay={i * 90} className="h-full">
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg hover:shadow-indigo/10">

@@ -87,11 +87,12 @@ export function Contact() {
   return (
     <Section id="contact" source={SOURCE}>
       <SectionHeader
-        source={SOURCE}
+        id="contact"
+        label="Contact"
         title="Hiring a frontend developer?"
         subtitle="I'm open to frontend roles and freelance work. Book a quick call or drop a message — I usually reply within a day."
       />
-      <div className="mt-12">
+      <div className="mt-8">
         <BookCall />
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.6fr]">

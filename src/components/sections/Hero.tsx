@@ -18,11 +18,12 @@ const facts = [
   { k: "Stack", v: "React · Next.js · TS", note: "4+ years" },
 ];
 
-const builds = ["fast storefronts", "design systems", "live commerce", "page builders"];
+// Typed out one after another under the name. The first is what search engines and the first paint get.
+const roles = [site.role, "React Developer", "Next.js Developer", "TypeScript Developer", "E-commerce Developer"];
 
 export function Hero() {
   return (
-    <section data-source="src/components/sections/Hero.tsx" className="relative pb-16 pt-28 md:pt-36" aria-label="Introduction">
+    <section data-source="src/components/sections/Hero.tsx" className="relative pb-8 pt-28 md:pt-36" aria-label="Introduction">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <p className="animate-rise flex items-center gap-2.5 text-sm text-muted">
           <span className="relative flex size-2">
@@ -38,9 +39,9 @@ export function Hero() {
           </div>
           <div className="hero-copy min-w-0">
             <h1 className="hero-name font-semibold leading-[1.05] tracking-tight text-title">{site.name}</h1>
-            <p className="mt-6 text-xl font-semibold whitespace-nowrap text-ink sm:text-2xl">
-              I build <Typewriter phrases={builds} className="text-indigo" />
-              <span className="sr-only">{builds.join(", ")}</span>
+            <p className="hero-role mt-4 font-semibold tracking-tight text-indigo md:mt-5">
+              <Typewriter phrases={roles} />
+              <span className="sr-only">{roles.join(", ")}</span>
             </p>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">
               {site.tagline}

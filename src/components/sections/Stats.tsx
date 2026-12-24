@@ -27,9 +27,9 @@ function CheckIcon() {
 export function Stats() {
   return (
     <Section id="achievements" source={SOURCE} ariaLabel="Achievements & impact">
-      <SectionHeader source={SOURCE} title="Results, in numbers." />
+      <SectionHeader id="achievements" label="Impact" title="Results, in numbers." />
       {/* Counters */}
-      <div className="mt-12 grid grid-cols-2 gap-10 rounded-3xl border border-line bg-panel px-8 py-8 lg:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-10 rounded-3xl border border-line bg-panel px-8 py-8 lg:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label}>
             <Counter value={stat.value} suffix={stat.suffix} />

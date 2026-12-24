@@ -13,7 +13,7 @@ export const site = {
   shortLocation: "Surat, India",
   github: "https://github.com/Anu7891",
   githubHandle: "@Anu7891",
-  // This site's own code. Powers the source links and Inspect mode.
+  // This site's own code. Powers the footer link and Inspect mode.
   repo: "https://github.com/Anu7891/anubhav-singh-porfolio",
   linkedin: "https://www.linkedin.com/in/anubhav-singh-50a197191",
   linkedinHandle: "/in/anubhav-singh-50a197191",

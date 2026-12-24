@@ -9,8 +9,8 @@ export function Testimonials() {
   if (testimonials.length === 0) return null;
   return (
     <Section id="testimonials" source={SOURCE}>
-      <SectionHeader source={SOURCE} title="What colleagues say." />
-      <ul className="mt-10 grid gap-6 md:grid-cols-3">
+      <SectionHeader id="testimonials" label="Kind words" title="What colleagues say." />
+      <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <li key={t.name}>
               <Reveal delay={i * 90} className="h-full">

@@ -61,13 +61,14 @@ export function Skills() {
   return (
     <Section id="skills" source={SOURCE}>
       <SectionHeader
-        source={SOURCE}
+        id="skills"
+        label="Skills"
         title="Core skills."
         subtitle="What I bring to a frontend team — each backed by production work at 3Embed."
       />
 
       {/* Top skills: the first things a hiring manager looks for, each with proof. */}
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {topSkills.map((t, i) => (
           <li key={t.title}>
             <Reveal delay={i * 70} className="h-full">

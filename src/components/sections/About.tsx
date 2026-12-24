@@ -37,7 +37,7 @@ export function About() {
     <Section id="about" source={SOURCE}>
       <div className="grid items-start gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <Reveal>
-          <SectionHeader source={SOURCE} title={`${about.headline[0]} ${about.headline[1]}`} />
+          <SectionHeader id="about" label="About" title={`${about.headline[0]} ${about.headline[1]}`} />
           <div className="mt-6 space-y-4 text-base leading-relaxed text-muted md:text-lg">
             {about.intro.map((para) => (
               <p key={para.slice(0, 24)}>{para}</p>

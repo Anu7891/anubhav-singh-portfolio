@@ -21,7 +21,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} data-source={source} aria-label={ariaLabel} className={`lazy-section py-12 md:py-16 ${className}`}>
+    <section id={id} data-source={source} aria-label={ariaLabel} className={`lazy-section py-7 md:py-10 ${className}`}>
       <div className={innerClassName}>{children}</div>
     </section>
   );

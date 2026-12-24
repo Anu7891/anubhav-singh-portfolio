@@ -456,7 +456,24 @@ input:not([type="radio"]):not([type="checkbox"]):focus-visible, textarea:focus-v
 
 /* Speed: the browser skips styling/layout/paint for sections that are off-screen
    until they're about to scroll into view. */
-.lazy-section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.lazy-section { content-visibility: auto; contain-intrinsic-size: auto var(--h, 900px); }
+/* Close to each section's real height, so the scrollbar stays steady before a section has been drawn. */
+#about { --h: 1550px; }
+#experience { --h: 2440px; }
+#projects { --h: 1460px; }
+#builds { --h: 1850px; }
+#skills { --h: 3200px; }
+#achievements { --h: 1480px; }
+#contact { --h: 1600px; }
+@media (min-width: 1024px) {
+  #about { --h: 680px; }
+  #experience { --h: 1510px; }
+  #projects { --h: 2130px; }
+  #builds { --h: 1060px; }
+  #skills { --h: 1470px; }
+  #achievements { --h: 810px; }
+  #contact { --h: 940px; }
+}
 /* Jumping to a section needs the real heights above it: set by scrollToSection, or a #link in the URL.
    The containment stays, so nothing inside a section can widen the page on phones. */
 .all-sections .lazy-section, html:has(:target) .lazy-section { content-visibility: visible; contain: layout paint style; }
@@ -542,6 +559,8 @@ html[data-inspecting] .cursor-layer { display: none; }
 /* ---- Hero photo with orbiting icons (see HeroPhoto.tsx) ---- */
 /* The name stays on one line: its size follows the width of its own column. */
 .hero-copy { container-type: inline-size; }
+/* One line of fixed height, sized so the longest role fits on a small phone: typing never moves the page. */
+.hero-role { white-space: nowrap; font-size: 1.5rem; font-size: min(1.875rem, 8cqw); line-height: 1.4; height: 1.4em; }
 .hero-name { white-space: nowrap; font-size: min(6rem, 11vw); font-size: min(6rem, 14cqw); }
 
 .hero-photo { --size: 216px; --chip: 34px; position: relative; width: var(--size); height: var(--size); margin-inline: auto; }

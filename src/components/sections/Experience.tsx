@@ -37,8 +37,8 @@ function Highlight({ text }: { text: string }) {
 export function Experience() {
   return (
     <Section id="experience" source={SOURCE}>
-      <SectionHeader source={SOURCE} title="Work experience." />
-      <Reveal className="exp-timeline relative mx-auto mt-12 max-w-5xl">
+      <SectionHeader id="experience" label="Experience" title="Work experience." />
+      <Reveal className="exp-timeline relative mx-auto mt-8 max-w-5xl">
         {/* timeline line — draws downwards when the section scrolls into view */}
         <div className="exp-line absolute top-2 bottom-2 left-[15px] hidden w-px md:block" aria-hidden="true" />
         <ol className="space-y-8 md:space-y-10">

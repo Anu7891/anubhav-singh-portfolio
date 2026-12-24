@@ -139,12 +139,13 @@ export function Projects() {
   return (
     <Section id="projects" source={SOURCE}>
       <SectionHeader
-        source={SOURCE}
+        id="projects"
+        label="Selected work"
         title="Projects I've worked on."
         subtitle="Production commerce platforms I've built at 3Embed — a live US marketplace, B2B gifting and social + live commerce. Open any project for the full case study."
       />
       {/* Mobile: full-bleed swipe carousel. md+: stacked rows. */}
-      <div className="mt-12 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:px-6 md:mx-0 md:flex-col md:gap-7 md:overflow-visible md:px-0 md:pb-0">
+      <div className="mt-8 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:px-6 md:mx-0 md:flex-col md:gap-7 md:overflow-visible md:px-0 md:pb-0">
           {projects.map((p, i) => {
             const reversed = i % 2 === 1;
             return (
