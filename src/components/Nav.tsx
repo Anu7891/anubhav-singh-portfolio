@@ -68,7 +68,7 @@ export function Nav() {
   };
 
   return (
-    <header data-source="src/components/Nav.tsx" className="site-header fixed inset-x-0 top-4 z-40 px-4">
+    <header data-source="src/components/Nav.tsx" className="fixed inset-x-0 top-4 z-40 px-4 sm:px-6">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-1 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-bg"
@@ -78,7 +78,7 @@ export function Nav() {
       <nav
         aria-label="Primary"
         title="Primary"
-        className="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border border-line bg-bg/85 px-3 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] backdrop-blur-xl"
+        className="mx-auto flex h-14 max-w-[69rem] items-center justify-between rounded-full border border-line bg-bg/85 px-3 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] backdrop-blur-xl"
       >
         <a href="#main" title="Back to top" className="flex min-h-11 items-center gap-2.5 pl-1">
           <span className="flex size-9 items-center justify-center rounded-full bg-ink text-xs font-bold text-bg" aria-hidden="true">
@@ -94,7 +94,7 @@ export function Nav() {
                 href={link.href}
                 title={`Go to ${link.label}`}
                 aria-current={activeId === link.href.slice(1) ? "true" : undefined}
-                className={`rounded-full px-4 py-2 text-sm transition-colors hover:bg-panel-strong hover:text-ink ${
+                className={`rounded-full px-3 py-2 text-sm transition-colors hover:bg-panel-strong hover:text-ink ${
                   activeId === link.href.slice(1) ? "bg-panel-strong text-ink" : "text-muted"
                 }`}
               >
@@ -105,6 +105,8 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
+          {/* Battery, Wi-Fi and time. Filled in by Widgets after the first paint; its space is kept from the start. */}
+          <div id="nav-status" className="nav-status" />
           {/* Hover tool, so it only shows on devices with a mouse. */}
           <button
             type="button"
