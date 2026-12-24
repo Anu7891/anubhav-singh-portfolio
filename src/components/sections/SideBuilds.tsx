@@ -50,7 +50,7 @@ function Preview({ build }: { build: SideBuild }) {
           src={build.image}
           alt={`${build.name} screenshot`}
           fill
-          sizes="(min-width: 1152px) 550px, (min-width: 768px) 50vw, 100vw"
+          sizes="(min-width: 1152px) 370px, (min-width: 1024px) 33vw, 100vw"
           className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
       ) : (
@@ -77,7 +77,7 @@ export function SideBuilds() {
         title="Things I build after work."
         subtitle="Personal projects where I own everything — product, frontend, backend and deploy."
       />
-      <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
         {sideBuilds.map((b, i) => (
           <Reveal key={b.name} delay={i * 90} className="h-full">
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg hover:shadow-indigo/10">
