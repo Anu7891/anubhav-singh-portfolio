@@ -6,6 +6,7 @@ import { Tag } from "../ui/Tag";
 import { sideBuilds, type SideBuild } from "@/lib/data";
 
 const SOURCE = "src/components/sections/SideBuilds.tsx";
+const MAX_TAGS = 3;
 
 const statusStyle: Record<SideBuild["status"], string> = {
   Live: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600",
@@ -44,7 +45,7 @@ function KanbanPreview() {
 
 function Preview({ build }: { build: SideBuild }) {
   return (
-    <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-gradient-to-br from-indigo/10 via-transparent to-cyan/10">
+    <div className="relative aspect-[16/10] overflow-hidden border-b lg:aspect-[4/3] border-line bg-gradient-to-br from-indigo/10 via-transparent to-cyan/10">
       {build.preview === "image" && build.image ? (
         <Img
           src={build.image}
@@ -77,7 +78,7 @@ export function SideBuilds() {
         title="Things I build after work."
         subtitle="Personal projects where I own everything — product, frontend, backend and deploy."
       />
-      <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 items-start gap-5 lg:grid-cols-3">
         {sideBuilds.map((b, i) => (
           <Reveal key={b.name} delay={i * 90} className="h-full">
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg hover:shadow-indigo/10">
@@ -90,22 +91,42 @@ export function SideBuilds() {
                     {b.status}
                   </span>
                 </div>
-                <p className="mt-2 text-sm font-medium text-indigo">{b.why}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{b.description}</p>
-                <ul className="mt-4 space-y-2">
-                  {b.points.map((pt) => (
-                    <li key={pt} className="flex gap-2 text-sm leading-relaxed text-ink/85">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-indigo" aria-hidden="true" />
-                      {pt}
+                <p className="mt-2 line-clamp-2 min-h-[2lh] text-sm font-medium text-indigo group-has-[details[open]]:line-clamp-none">
+                  {b.why}
+                </p>
+                <p className="mt-2 line-clamp-2 min-h-[2lh] text-sm leading-relaxed text-muted group-has-[details[open]]:line-clamp-none">
+                  {b.description}
+                </p>
+                <details className="group/more mt-3">
+                  <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-sm font-semibold text-indigo hover:underline [&::-webkit-details-marker]:hidden">
+                    <span className="group-open/more:hidden">View all</span>
+                    <span className="hidden group-open/more:inline">Show less</span>
+                    <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" className="transition-transform group-open/more:rotate-180">
+                      <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </summary>
+                  <ul className="mt-3 space-y-2">
+                    {b.points.map((pt) => (
+                      <li key={pt} className="flex gap-2 text-sm leading-relaxed text-ink/85">
+                        <span className="mt-2 size-1.5 shrink-0 rounded-full bg-indigo" aria-hidden="true" />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+                <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${b.name} tech stack`}>
+                  {b.stack.map((t, i) => (
+                    <Tag key={t} className={i >= MAX_TAGS ? "hidden group-has-[details[open]]:block" : ""}>
+                      {t}
+                    </Tag>
+                  ))}
+                  {b.stack.length > MAX_TAGS ? (
+                    <li className="rounded-md px-1.5 py-1 font-mono text-xs text-muted group-has-[details[open]]:hidden">
+                      +{b.stack.length - MAX_TAGS}
                     </li>
-                  ))}
+                  ) : null}
                 </ul>
-                <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={`${b.name} tech stack`}>
-                  {b.stack.map((t) => (
-                    <Tag key={t}>{t}</Tag>
-                  ))}
-                </ul>
-                <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                <div className="mt-auto flex flex-nowrap gap-2 pt-6">
                   {b.live ? (
                     <a
                       href={b.live}
