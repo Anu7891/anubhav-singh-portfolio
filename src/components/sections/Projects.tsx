@@ -150,7 +150,7 @@ export function Projects() {
             const reversed = i % 2 === 1;
             return (
               <div key={p.name} className="w-[86%] shrink-0 snap-center sm:w-[70%] md:w-auto md:shrink-0 md:basis-auto">
-                <article className="group grid h-full overflow-hidden rounded-3xl border border-line bg-panel transition-colors hover:border-indigo/40 md:grid-cols-2">
+                <article data-tilt="3" className="group grid h-full overflow-hidden rounded-3xl border border-line bg-panel transition-colors hover:border-indigo/40 md:grid-cols-2">
                   <div className={reversed ? "md:order-2" : ""}>
                     <Visual p={p} />
                   </div>
