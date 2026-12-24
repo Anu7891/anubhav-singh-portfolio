@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { site } from "@/lib/data";
 import "./globals.css";
-import { StoreProvider } from "@/components/StoreProvider";
 
 const plex = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -101,7 +100,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to main content
         </a>
-        <StoreProvider>{children}</StoreProvider>
+        {children}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

@@ -1,16 +1,15 @@
 "use client";
 
-import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
-import { openPalette, setInspecting } from "@/lib/store/uiSlice";
-
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { navLinks, site } from "@/lib/data";
+import { navLinks, site } from "@/lib/site";
+
+const StatusPill = dynamic(() => import("./StatusPill").then((m) => m.StatusPill), { ssr: false });
 
 export function Nav() {
   const [theme, setTheme] = useState<"dark" | "light">("light");
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
-  const inspecting = useAppSelector((s) => s.ui.inspecting);
 
   // Highlight the nav link of the section currently on screen.
   useEffect(() => {
@@ -67,11 +66,8 @@ export function Nav() {
     localStorage.setItem("theme", next);
   };
 
-  const dispatch = useAppDispatch();
-  const showPalette = () => dispatch(openPalette());
-
   return (
-    <header data-source="src/components/Nav.tsx" className="fixed inset-x-0 top-4 z-40 px-4">
+    <header data-source="src/components/Nav.tsx" className="site-header fixed inset-x-0 top-4 z-40 px-4">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-1 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-bg"
@@ -112,12 +108,10 @@ export function Nav() {
           <button
             type="button"
             data-inspect-ui
-            onClick={() => dispatch(setInspecting(!inspecting))}
-            aria-pressed={inspecting}
+            data-ui="inspect"
+            aria-pressed={false}
             title="See the React component behind each part of this page"
-            className={`hidden items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors lg:pointer-fine:flex ${
-              inspecting ? "border-indigo bg-indigo/10 text-indigo" : "border-line bg-panel text-muted hover:text-ink"
-            }`}
+            className="hidden items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 text-sm text-muted transition-colors hover:text-ink aria-pressed:border-indigo aria-pressed:bg-indigo/10 aria-pressed:text-indigo lg:pointer-fine:flex"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M20 10V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M12 12l8 3-3.5 1.5L15 20l-3-8Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -125,7 +119,8 @@ export function Nav() {
             Inspect
           </button>
           <button
-            onClick={showPalette}
+            type="button"
+            data-ui="palette"
             title="Search the site (Ctrl+K)"
             aria-haspopup="dialog"
             className="hidden items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 text-sm text-muted transition-colors hover:text-ink md:flex"
@@ -202,6 +197,7 @@ export function Nav() {
                 </li>
               ))}
             </ul>
+            <StatusPill className="mx-2 mb-2 w-fit" />
             <div className="mt-1 grid grid-cols-2 gap-2 border-t border-line p-2 pt-3">
               <a
                 href={site.resumeUrl}

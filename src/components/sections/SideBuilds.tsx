@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Img } from "../ui/Img";
 import { SectionHeader } from "../ui/SectionHeader";
 import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
@@ -46,7 +46,7 @@ function Preview({ build }: { build: SideBuild }) {
   return (
     <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-gradient-to-br from-indigo/10 via-transparent to-cyan/10">
       {build.preview === "image" && build.image ? (
-        <Image
+        <Img
           src={build.image}
           alt={`${build.name} screenshot`}
           fill

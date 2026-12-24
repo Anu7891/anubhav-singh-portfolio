@@ -1,7 +1,9 @@
-import { site } from "@/lib/data";
+import { site } from "@/lib/site";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "../ui/BrandIcons";
 import { ResumeButton } from "../ResumeButton";
 import { PageSpeed } from "../PageSpeed";
+import { HeroPhoto } from "../HeroPhoto";
+import { Typewriter } from "../ui/Typewriter";
 
 const socials = [
   { href: site.github, label: "GitHub", Icon: GitHubIcon },
@@ -16,9 +18,11 @@ const facts = [
   { k: "Stack", v: "React · Next.js · TS", note: "4+ years" },
 ];
 
+const builds = ["fast storefronts", "design systems", "live commerce", "page builders"];
+
 export function Hero() {
   return (
-    <section data-source="src/components/sections/Hero.tsx" className="relative pb-16 pt-32 md:pt-40" aria-label="Introduction">
+    <section data-source="src/components/sections/Hero.tsx" className="relative pb-16 pt-28 md:pt-36" aria-label="Introduction">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <p className="animate-rise flex items-center gap-2.5 text-sm text-muted">
           <span className="relative flex size-2">
@@ -28,14 +32,21 @@ export function Hero() {
           {site.availability}
         </p>
 
-        <div className="mt-8 grid gap-12 border-t border-ink/80 pt-10 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
-          <div>
-            <h1 className="animate-rise-lcp text-6xl font-semibold leading-[0.95] tracking-tight text-title sm:text-7xl md:text-8xl">
+        <div className="mt-6 grid items-center gap-8 border-t border-ink/80 pt-8 lg:mt-8 lg:grid-cols-[1fr_auto] lg:gap-16 lg:pt-10">
+          <div className="lg:order-last">
+            <HeroPhoto />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-6xl font-semibold leading-[0.95] tracking-tight text-title sm:text-7xl md:text-8xl">
               {site.firstName}
               <br />
               {site.lastName}
             </h1>
-            <p className="animate-rise-lcp mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">
+            <p className="mt-6 text-xl font-semibold whitespace-nowrap text-ink sm:text-2xl">
+              I build <Typewriter phrases={builds} className="text-indigo" />
+              <span className="sr-only">{builds.join(", ")}</span>
+            </p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">
               {site.tagline}
             </p>
 
@@ -70,20 +81,20 @@ export function Hero() {
               </div>
             </div>
           </div>
+        </div>
 
-          <dl className="animate-rise grid content-start gap-0 self-end [--rise-delay:300ms]">
+          <dl className="mt-14 grid grid-cols-2 gap-x-6 border-t border-line sm:grid-cols-3 lg:grid-cols-5">
             {facts.map((f) => (
-              <div key={f.k} className="flex items-baseline justify-between gap-6 border-b border-line py-4 first:border-t">
+              <div key={f.k} className="border-b border-line py-4">
                 <dt className="text-sm text-muted">{f.k}</dt>
-                <dd className="text-right">
-                  <span className="block font-mono text-xl font-medium tracking-tight text-ink">{f.v}</span>
-                  <span className="block text-xs text-muted">{f.note}</span>
+                <dd className="mt-1">
+                  <span className="block font-mono text-lg font-medium lg:text-base xl:text-[17px] tracking-tight text-ink">{f.v}</span>
+                  <span className="mt-0.5 block text-xs text-muted">{f.note}</span>
                 </dd>
               </div>
             ))}
             <PageSpeed />
           </dl>
-        </div>
       </div>
     </section>
   );

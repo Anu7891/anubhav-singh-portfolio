@@ -2,42 +2,44 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
-import { togglePalette } from "@/lib/store/uiSlice";
+import { requestUI, type UIAction } from "@/lib/uiBus";
 
-// Floating extras (chat, colour picker, ⌘K palette, back-to-top) aren't needed for
-// the first paint. They load on the first mouse move, tap, scroll or key press, after a
-// few seconds, or as soon as something opens them through the Redux store — keeping initial JS small.
-const ChatBot = dynamic(() => import("./ChatBot").then((m) => m.ChatBot), { ssr: false });
-const ThemeCustomizer = dynamic(() => import("./ThemeCustomizer").then((m) => m.ThemeCustomizer), { ssr: false });
-const CommandPalette = dynamic(() => import("./CommandPalette").then((m) => m.CommandPalette), { ssr: false });
-const BackToTop = dynamic(() => import("./BackToTop").then((m) => m.BackToTop), { ssr: false });
-const Inspector = dynamic(() => import("./Inspector").then((m) => m.Inspector), { ssr: false });
-const CursorRing = dynamic(() => import("./CursorRing").then((m) => m.CursorRing), { ssr: false });
+// Redux and everything that floats (chat, colour picker, palette, booking, status pill…)
+// is one separate download, so none of it slows the first paint.
+const Widgets = dynamic(() => import("./Widgets").then((m) => m.Widgets), { ssr: false });
 
 export function DeferredWidgets() {
-  const dispatch = useAppDispatch();
-  const wanted = useAppSelector((s) => s.ui.paletteOpen || s.ui.chatOpen);
-  const [idle, setIdle] = useState(false);
-  const ready = idle || wanted;
+  const [ready, setReady] = useState(false);
 
-  // ⌘K / Ctrl+K toggles the palette from anywhere — the state is in Redux, so
-  // it works even before the palette's code has loaded.
+  // Buttons marked data-ui and Ctrl+K work from the start; a request made early
+  // is kept until the widgets have loaded.
   useEffect(() => {
+    const open = (action: UIAction) => {
+      setReady(true);
+      requestUI(action);
+    };
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as Element).closest?.<HTMLElement>("[data-ui]");
+      if (el) open(el.dataset.ui as UIAction);
+    };
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        dispatch(togglePalette());
+        open("palette");
       }
     };
+    document.addEventListener("click", onClick);
     addEventListener("keydown", onKey);
-    return () => removeEventListener("keydown", onKey);
-  }, [dispatch]);
+    return () => {
+      document.removeEventListener("click", onClick);
+      removeEventListener("keydown", onKey);
+    };
+  }, []);
 
+  // The first sign of a real visitor loads them; otherwise they wait until the page has settled.
   useEffect(() => {
     if (ready) return;
-    // The first sign of a real visitor loads them; otherwise they wait until the page has settled.
-    const load = () => setIdle(true);
+    const load = () => setReady(true);
     const events = ["pointermove", "pointerdown", "keydown", "scroll"] as const;
     events.forEach((e) => addEventListener(e, load, { once: true, passive: true }));
     const timer = setTimeout(load, 3500);
@@ -47,15 +49,5 @@ export function DeferredWidgets() {
     };
   }, [ready]);
 
-  if (!ready) return null;
-  return (
-    <>
-      <CommandPalette />
-      <BackToTop />
-      <ThemeCustomizer />
-      <ChatBot />
-      <Inspector />
-      <CursorRing />
-    </>
-  );
+  return ready ? <Widgets /> : null;
 }

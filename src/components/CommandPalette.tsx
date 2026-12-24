@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { navLinks, site } from "@/lib/data";
+import { navLinks, site } from "@/lib/site";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
 import { closePalette, setInspecting } from "@/lib/store/uiSlice";
 

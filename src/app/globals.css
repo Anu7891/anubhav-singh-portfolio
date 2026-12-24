@@ -535,3 +535,40 @@ html[data-inspecting] .cursor-layer { display: none; }
 }
 .inspect-bar button { flex-shrink: 0; padding: 4px 10px; border-radius: 5px; background: color-mix(in srgb, var(--bg) 16%, transparent); }
 .inspect-bar kbd { opacity: 0.7; }
+
+/* ---- Hero photo with orbiting icons (see HeroPhoto.tsx) ---- */
+.hero-photo { --size: 216px; --chip: 34px; position: relative; width: var(--size); height: var(--size); margin-inline: auto; }
+.hero-photo::before {
+  content: ""; position: absolute; inset: calc(var(--chip) / 2);
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 50%;
+}
+.hero-photo-img {
+  position: absolute; inset: 0; margin: auto; width: 63%; height: 63%; border-radius: 50%; object-fit: cover;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px color-mix(in srgb, var(--accent) 60%, transparent), 0 14px 40px -12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.hero-orbit { position: absolute; inset: 0; animation: spin-slow 40s linear infinite; }
+.hero-orbit li {
+  position: absolute; left: 50%; top: 50%; width: var(--chip); height: var(--chip); margin: calc(var(--chip) / -2);
+  transform: rotate(var(--a)) translateY(calc((var(--size) - var(--chip)) / -2)) rotate(calc(-1 * var(--a)));
+}
+.hero-orbit li > span {
+  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--line); box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.25);
+  animation: spin-slow 40s linear infinite reverse; /* cancels the orbit, so icons stay upright */
+}
+.hero-orbit svg { width: 56%; height: 56%; }
+.hero-photo:hover .hero-orbit, .hero-photo:hover .hero-orbit li > span { animation-play-state: paused; }
+@media (min-width: 1024px) { .hero-photo { --size: 330px; --chip: 46px; } }
+@media (prefers-reduced-motion: reduce) { .hero-orbit, .hero-orbit li > span { animation: none; } }
+
+/* ---- Status pill (see StatusPill.tsx) ----
+   Top right on wide screens; below 1200px it lives in the menu. Up to 1620px the nav bar
+   leaves room for it from the first paint, so nothing shifts; below 1360px it drops the date. */
+.status-fixed { position: fixed; top: 26px; right: 16px; z-index: 40; animation: fade-in 0.3s both; }
+@media (max-width: 1199.98px) { .status-fixed { display: none; } }
+@media (min-width: 1200px) and (max-width: 1619.98px) { .site-header { padding-right: 266px; } }
+@media (min-width: 1200px) and (max-width: 1359.98px) {
+  .status-fixed .status-date { display: none; }
+  .site-header { padding-right: 190px; }
+}
+@media (prefers-reduced-motion: reduce) { .status-fixed { animation: none; } }

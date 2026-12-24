@@ -2,7 +2,7 @@
 
 import { type FormEvent, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { site } from "@/lib/data";
+import { site } from "@/lib/site";
 import { sendMessage } from "@/lib/sendMessage";
 
 /**
