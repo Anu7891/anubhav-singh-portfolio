@@ -1,10 +1,13 @@
 "use client";
 
-import { useAppDispatch } from "@/lib/store/hooks";
-import { openPalette } from "@/lib/store/uiSlice";
-
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { navLinks, site } from "@/lib/data";
+import { scrollToSection } from "@/lib/scrollToSection";
+import { navLinks, site } from "@/lib/site";
+
+// Downloaded when first needed: on tap, or with the other widgets.
+const loadMenu = () => import("./MobileMenu");
+const MobileMenu = dynamic(() => loadMenu().then((m) => m.MobileMenu), { ssr: false });
 
 export function Nav() {
   const [theme, setTheme] = useState<"dark" | "light">("light");
@@ -49,10 +52,8 @@ export function Nav() {
       if (!a || a.classList.contains("sr-only")) return;
       const href = a.getAttribute("href") || "";
       if (href.length < 2) return;
-      const el = document.getElementById(href.slice(1));
-      if (!el) return;
+      if (!scrollToSection(href.slice(1))) return;
       e.preventDefault();
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
       history.replaceState(null, "", location.pathname + location.search);
     };
     document.addEventListener("click", onClick);
@@ -66,11 +67,8 @@ export function Nav() {
     localStorage.setItem("theme", next);
   };
 
-  const dispatch = useAppDispatch();
-  const showPalette = () => dispatch(openPalette());
-
   return (
-    <header className="fixed inset-x-0 top-4 z-40 px-4">
+    <header data-source="src/components/Nav.tsx" className="site-header fixed inset-x-0 top-4 z-40 px-4">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-1 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-bg"
@@ -107,8 +105,23 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
+          {/* Hover tool, so it only shows on devices with a mouse. */}
           <button
-            onClick={showPalette}
+            type="button"
+            data-inspect-ui
+            data-ui="inspect"
+            aria-pressed={false}
+            title="See the React component behind each part of this page"
+            className="hidden items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 text-sm text-muted transition-colors hover:text-ink aria-pressed:border-indigo aria-pressed:bg-indigo/10 aria-pressed:text-indigo lg:pointer-fine:flex"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 10V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M12 12l8 3-3.5 1.5L15 20l-3-8Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Inspect
+          </button>
+          <button
+            type="button"
+            data-ui="palette"
             title="Search the site (Ctrl+K)"
             aria-haspopup="dialog"
             className="hidden items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 text-sm text-muted transition-colors hover:text-ink md:flex"
@@ -134,6 +147,7 @@ export function Nav() {
           </button>
           <button
             type="button"
+            onPointerDown={() => void loadMenu()}
             onClick={() => setMenuOpen((o) => !o)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             title={menuOpen ? "Close menu" : "Open menu"}
@@ -152,58 +166,7 @@ export function Nav() {
         </div>
       </nav>
 
-      {/* Mobile / tablet menu */}
-      {menuOpen ? (
-        <>
-          <button
-            type="button"
-            aria-label="Close menu" title="Close menu"
-            tabIndex={-1}
-            className="fixed inset-0 -z-10 cursor-default bg-black/20 backdrop-blur-[2px] lg:hidden"
-            onClick={() => setMenuOpen(false)}
-          />
-          <div
-            id="mobile-menu"
-            className="mx-auto mt-2 max-w-5xl animate-fade-in rounded-3xl border border-line bg-bg/95 p-2 shadow-2xl backdrop-blur-xl lg:hidden"
-          >
-            <ul className="grid">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    title={`Go to ${link.label}`}
-                    onClick={() => setMenuOpen(false)}
-                    className={`flex min-h-12 items-center justify-between rounded-2xl px-4 text-[15px] transition-colors hover:bg-panel-strong ${
-                      activeId === link.href.slice(1) ? "bg-panel-strong font-medium text-ink" : "text-ink/85"
-                    }`}
-                  >
-                    {link.label}
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="text-muted">
-                      <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-1 grid grid-cols-2 gap-2 border-t border-line p-2 pt-3">
-              <a
-                href={site.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex min-h-11 items-center justify-center rounded-full bg-ink text-sm font-medium text-bg"
-              >
-                Resume
-              </a>
-              <a
-                href={`mailto:${site.email}`}
-                className="flex min-h-11 items-center justify-center rounded-full border border-line text-sm font-medium text-ink"
-              >
-                Email me
-              </a>
-            </div>
-          </div>
-        </>
-      ) : null}
+      {menuOpen ? <MobileMenu activeId={activeId} onClose={() => setMenuOpen(false)} /> : null}
     </header>
   );
 }

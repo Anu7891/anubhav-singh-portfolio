@@ -6,6 +6,8 @@ import { IconBadge } from "../ui/IconBadge";
 import { TechMarquee } from "../ui/TechMarquee";
 import { skillCategories, topSkills, keySkills } from "@/lib/data";
 
+const SOURCE = "src/components/sections/Skills.tsx";
+
 const icons: Record<string, ReactNode> = {
   code: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} width={16} height={16} aria-hidden="true">
@@ -57,16 +59,16 @@ const icons: Record<string, ReactNode> = {
 
 export function Skills() {
   return (
-    <Section id="skills">
+    <Section id="skills" source={SOURCE}>
       <SectionHeader
-        index="04"
+        id="skills"
         label="Skills"
         title="Core skills."
         subtitle="What I bring to a frontend team — each backed by production work at 3Embed."
       />
 
       {/* Top skills: the first things a hiring manager looks for, each with proof. */}
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {topSkills.map((t, i) => (
           <li key={t.title}>
             <Reveal delay={i * 70} className="h-full">

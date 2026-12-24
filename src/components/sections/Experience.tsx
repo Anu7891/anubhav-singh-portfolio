@@ -4,6 +4,8 @@ import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 import { experience } from "@/lib/data";
 
+const SOURCE = "src/components/sections/Experience.tsx";
+
 const CalendarIcon = () => (
   <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
     <rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" strokeWidth="1.5" />
@@ -34,9 +36,9 @@ function Highlight({ text }: { text: string }) {
 
 export function Experience() {
   return (
-    <Section id="experience">
-      <SectionHeader index="02" label="Experience" title="Work experience." />
-      <Reveal className="exp-timeline relative mx-auto mt-12 max-w-5xl">
+    <Section id="experience" source={SOURCE}>
+      <SectionHeader id="experience" label="Experience" title="Work experience." />
+      <Reveal className="exp-timeline relative mx-auto mt-8 max-w-5xl">
         {/* timeline line — draws downwards when the section scrolls into view */}
         <div className="exp-line absolute top-2 bottom-2 left-[15px] hidden w-px md:block" aria-hidden="true" />
         <ol className="space-y-8 md:space-y-10">
@@ -93,6 +95,7 @@ export function Experience() {
                     ))}
                   </ul>
 
+                  {job.tech.length > 0 ? (
                   <ul className="relative mt-6 flex flex-wrap gap-2">
                     {job.tech.map((tech, i) => (
                       <li
@@ -104,6 +107,7 @@ export function Experience() {
                       </li>
                     ))}
                   </ul>
+                  ) : null}
                 </article>
               </Reveal>
             </li>

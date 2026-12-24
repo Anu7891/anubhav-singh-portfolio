@@ -62,14 +62,21 @@ export function ThemeCustomizer() {
   // First-visit nudge so visitors discover they can recolour the site.
   useEffect(() => {
     if (localStorage.getItem(KEY_HINT)) return;
-    const show = setTimeout(() => setHint(true), 1600);
-    // Don't leave the bubble over the content: it hides itself after a few seconds.
-    const hide = setTimeout(() => {
-      setHint(false);
-      localStorage.setItem(KEY_HINT, "1");
-    }, 9600);
+    let hide: ReturnType<typeof setTimeout>;
+    // Wait until the hero has scrolled away, so the bubble never covers its buttons.
+    const onScroll = () => {
+      if (scrollY < innerHeight) return;
+      removeEventListener("scroll", onScroll);
+      setHint(true);
+      // Don't leave the bubble over the content: it hides itself after a few seconds.
+      hide = setTimeout(() => {
+        setHint(false);
+        localStorage.setItem(KEY_HINT, "1");
+      }, 8000);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      clearTimeout(show);
+      removeEventListener("scroll", onScroll);
       clearTimeout(hide);
     };
   }, []);

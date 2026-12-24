@@ -1,46 +1,16 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import { SectionHeader } from "../ui/SectionHeader";
 import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 import { IconBadge } from "../ui/IconBadge";
 import { stats, achievements } from "@/lib/data";
 
+const SOURCE = "src/components/sections/Stats.tsx";
+
+// The real number is in the HTML; PageEffects counts it up when it scrolls into view.
 function Counter({ value, suffix }: { value: number; suffix: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(0);
-  const started = useRef(false);
-  const decimals = Number.isInteger(value) ? 0 : 1;
-  const fmt = (n: number) =>
-    n.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || started.current) return;
-        started.current = true;
-        const t0 = performance.now();
-        const duration = 1400;
-        const step = (t: number) => {
-          const p = Math.min((t - t0) / duration, 1);
-          setDisplay(value * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-        observer.disconnect();
-      },
-      { threshold: 0.4 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [value]);
-
   return (
-    <span ref={ref} className="text-5xl font-bold tracking-tight text-ink md:text-6xl">
-      {fmt(display)}
+    <span className="text-5xl font-bold tracking-tight text-ink md:text-6xl">
+      <span data-count={value}>{value}</span>
       <span className="text-cyan">{suffix}</span>
     </span>
   );
@@ -56,10 +26,10 @@ function CheckIcon() {
 
 export function Stats() {
   return (
-    <Section id="achievements" ariaLabel="Achievements & impact">
-      <SectionHeader index="05" label="Impact" title="Results, in numbers." />
+    <Section id="achievements" source={SOURCE} ariaLabel="Achievements & impact">
+      <SectionHeader id="achievements" label="Impact" title="Results, in numbers." />
       {/* Counters */}
-      <div className="mt-12 grid grid-cols-2 gap-10 rounded-3xl border border-line bg-panel px-8 py-8 lg:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-10 rounded-3xl border border-line bg-panel px-8 py-8 lg:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label}>
             <Counter value={stat.value} suffix={stat.suffix} />

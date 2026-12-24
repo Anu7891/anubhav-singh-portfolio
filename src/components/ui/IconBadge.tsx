@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
  */
 export function IconBadge({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <span className={`grid place-items-center border border-line bg-bg text-ink ${className}`}>
+    <span data-source="src/components/ui/IconBadge.tsx" className={`grid place-items-center border border-line bg-bg text-ink ${className}`}>
       {children}
     </span>
   );

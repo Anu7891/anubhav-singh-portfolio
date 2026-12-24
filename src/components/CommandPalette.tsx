@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { navLinks, site } from "@/lib/data";
+import { navLinks, site } from "@/lib/site";
+import { scrollToSection } from "@/lib/scrollToSection";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
-import { closePalette } from "@/lib/store/uiSlice";
+import { closePalette, setInspecting } from "@/lib/store/uiSlice";
 
 type Action = { label: string; hint: string; run: () => void };
 
@@ -18,13 +19,17 @@ export function CommandPalette() {
     ...navLinks.map((l) => ({
       label: `Go to ${l.label}`,
       hint: "Section",
-      run: () => document.querySelector(l.href)?.scrollIntoView({ behavior: "smooth" }),
+      run: () => scrollToSection(l.href.slice(1)),
     })),
     {
       label: "Copy email address",
       hint: site.email,
       run: () => navigator.clipboard.writeText(site.email),
     },
+    ...(matchMedia("(hover: hover) and (pointer: fine)").matches
+      ? [{ label: "Inspect this site", hint: "See the component behind each part", run: () => dispatch(setInspecting(true)) }]
+      : []),
+    { label: "View source code", hint: "This site's repo", run: () => window.open(site.repo) },
     { label: "Open GitHub", hint: site.githubHandle, run: () => window.open(site.github) },
     { label: "Open LinkedIn", hint: site.linkedinHandle, run: () => window.open(site.linkedin) },
     { label: "Download résumé", hint: "PDF", run: () => window.open(site.resumeUrl) },

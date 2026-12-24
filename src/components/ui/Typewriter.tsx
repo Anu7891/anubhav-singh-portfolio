@@ -1,39 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
-export function Typewriter({ phrases, className }: { phrases: string[]; className?: string }) {
-  const [text, setText] = useState("");
-  const [index, setIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
+/**
+ * Types through the phrases, one after another. The first phrase is already in
+ * the HTML, and typing starts a few seconds after load, so it never delays the page.
+ * It writes to the text node directly, so nothing re-renders while typing.
+ */
+export function Typewriter({ phrases, className }: { phrases: readonly string[]; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const current = phrases[index % phrases.length];
+    const el = ref.current;
+    if (!el || phrases.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let phrase = 0;
+    let length = phrases[0].length;
+    let deleting = true;
+    let timer: ReturnType<typeof setTimeout>;
 
-    let delay = deleting ? 45 : 85;
-    if (!deleting && text === current) delay = 1500; // hold at full word
-    else if (deleting && text === "") delay = 350; // brief pause before next
-
-    const t = setTimeout(() => {
-      if (!deleting && text === current) {
-        setDeleting(true);
-        return;
+    const tick = () => {
+      length += deleting ? -1 : 1;
+      el.textContent = phrases[phrase].slice(0, length);
+      let delay = deleting ? 40 : 80;
+      if (deleting && length === 0) {
+        deleting = false;
+        phrase = (phrase + 1) % phrases.length;
+        delay = 300;
+      } else if (!deleting && length === phrases[phrase].length) {
+        deleting = true;
+        delay = 1800;
       }
-      if (deleting && text === "") {
-        setDeleting(false);
-        setIndex((v) => v + 1);
-        return;
-      }
-      const next = deleting ? current.slice(0, text.length - 1) : current.slice(0, text.length + 1);
-      setText(next);
-    }, delay);
-
-    return () => clearTimeout(t);
-  }, [text, deleting, index, phrases]);
+      timer = setTimeout(tick, delay);
+    };
+    timer = setTimeout(tick, 2500);
+    return () => clearTimeout(timer);
+  }, [phrases]);
 
   return (
-    <span className={className} aria-hidden="true">
-      <span>{text}</span>
+    <span data-source="src/components/ui/Typewriter.tsx" className={className} aria-hidden="true">
+      <span ref={ref}>{phrases[0]}</span>
       <span className="tw-caret" />
     </span>
   );
