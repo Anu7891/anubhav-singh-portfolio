@@ -34,22 +34,26 @@ export const achievements = [
 
 export const experience = [
   {
-    company: "3Embed Software Technologies Pvt. Ltd.",
+    company: "3Embed Software Technologies Pvt. Ltd. (Appscrip)",
     short: "3E",
     kind: "Full-time",
-    role: "Frontend Web Developer",
+    role: "React.js Frontend Developer",
     period: "Oct 2022 — Dec 2026",
     location: "Surat · On-site",
     // **text** is shown in bold so the key skills and numbers stand out when skimming.
     points: [
-      "Cut Qykly's landing-page LCP by **~80% (5s → 1s in Lighthouse)** by moving a Puck-built page to **Next.js static generation and ISR**, so it is served from cache and still editable without a release.",
-      "Delivered **6 production commerce storefronts** (e-commerce, social + live commerce, B2B gifting) — PLP, PDP, cart and checkout — as **responsive, mobile-first, cross-browser UIs** in **React, Next.js and TypeScript**.",
-      "Cut page-launch time **from days to hours** by architecting a **reusable component library and page-builder** that lets marketing launch live pages without a code release.",
-      "Owned key workflows **end to end** — TrulyFree's social feed, shoppable videos, SEO-ready listing pages and affiliate portal, and Qykly's product-customization and hamper-building flows.",
-      "Integrated **REST/GraphQL** APIs, **Stripe, Razorpay, Spreedly**, **Algolia and Typesense** search, and **LiveKit, MQTT and WebSockets** for secure payments, fast search and real-time shopping.",
-      "Kept quality high with **Jest and React Testing Library** unit tests, **code reviews** and **Sentry** monitoring; worked **AI-first** (Claude Code, Cursor) with every AI change reviewed, and **mentored a junior developer**.",
+      "Developed and maintained **4+ production web applications** in e-commerce, live commerce and B2B SaaS using **React.js, Next.js and TypeScript**, with end-to-end ownership of frontend features from requirements analysis to deployment.",
+      "Developed **checkout, payment and live-streaming** features by integrating **RESTful APIs, GraphQL, WebSockets, Algolia, Typesense** and payment gateways, with token-based authentication, role-based access and API error handling.",
+      "Built **60+ reusable UI components** for a CMS page builder, reducing landing-page launch time **from days to hours**.",
+      "Optimized **Core Web Vitals (LCP and CLS)**, as measured in Lighthouse, using **SSR, SSG** and image optimization, and reduced bundle size through **code splitting and tree-shaking**.",
+      "Developed **25+ custom React Hooks** and implemented state management for cart, checkout and user-session workflows using **Redux Toolkit slices and RTK Query**, and contributed to the design system.",
+      "Translated **Figma** designs into **responsive, accessible (ARIA)** user interfaces with cross-browser compatibility, collaborating with UI/UX designers, backend developers, QA and product teams in **Agile sprints**.",
+      "Wrote unit and component tests using **Jest and React Testing Library**, and end-to-end tests using **Cypress**.",
+      "Resolved production issues with **Sentry and Chrome DevTools**, fixing re-renders, memory leaks and security vulnerabilities.",
+      "Refactored legacy code, documented releases in a versioning guide and changelog, and deployed through **CI/CD pipelines**.",
+      "Conducted **5+ checkout A/B tests** using **GrowthBook, GA4 and GTM**, and implemented technical SEO using **JSON-LD**.",
     ],
-    tech: ["React.js", "Next.js", "TypeScript", "Core Web Vitals", "SSR / SSG / ISR", "Redux Toolkit", "REST / GraphQL", "Jest + RTL", "Tailwind CSS", "Stripe", "Algolia", "LiveKit"],
+    tech: ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "RTK Query", "REST / GraphQL", "WebSockets", "SSR / SSG / ISR", "Core Web Vitals", "Jest + RTL", "Cypress", "Tailwind CSS"],
   },
   {
     company: "Self-learning · Family business",
@@ -61,7 +65,7 @@ export const experience = [
     points: [
       "Used the COVID-19 period to switch from **mechanical engineering to web development**, teaching myself **JavaScript (ES6+), HTML5, CSS3 and React** from documentation, online courses and hands-on practice.",
       "Supported the **family business** through the pandemic alongside full-time study.",
-      "Turned self-study into a career: joined **3Embed as a Frontend Developer in Oct 2022** and completed the **upGrad Full Stack Web Development certification** (Nov 2022).",
+      "Moved into frontend development in **October 2022**, joining **3Embed as a React.js Frontend Developer**, and completed the **upGrad Full Stack Web Development certification** (Nov 2022).",
     ],
     tech: ["JavaScript", "React", "HTML5", "CSS3", "Git"],
   },
